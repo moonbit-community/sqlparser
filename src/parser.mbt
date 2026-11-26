@@ -1,4 +1,5 @@
 ///|
+#derive(Debug)
 suberror ParserError {
   UnexpectedTokenError(Token, Token)
   UnexpectedTokenMessageError(Token, String)
@@ -6,7 +7,7 @@ suberror ParserError {
   UnimplementedError(String)
   InternalBug(String)
   InvalidDataTypeError(String)
-} derive(Debug)
+}
 
 ///|
 type ParserResult[T] = (T, ArrayView[Token])

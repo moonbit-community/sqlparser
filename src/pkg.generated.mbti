@@ -18,22 +18,25 @@ pub fn[T : Show] structural_print(T) -> String
 pub fn tokenize(dialect? : &Dialect, String) -> Array[Token] raise LexerError
 
 // Errors
-type LexerError derive(@debug.Debug)
+#derive(@debug.Debug)
+type LexerError
 pub fn LexerError::output(Self, &Logger) -> Unit
 pub fn LexerError::to_repr(Self) -> @debug.Repr
 pub fn LexerError::to_string(Self) -> String
 pub impl Show for LexerError
 
-type ParserError derive(@debug.Debug)
+#derive(@debug.Debug)
+type ParserError
 pub fn ParserError::output(Self, &Logger) -> Unit
 pub fn ParserError::to_repr(Self) -> @debug.Repr
 pub fn ParserError::to_string(Self) -> String
 pub impl Show for ParserError
 
+#derive(@debug.Debug)
 pub suberror SqlParserError {
   LexerError(LexerError)
   ParserError(ParserError)
-} derive(@debug.Debug)
+}
 pub fn SqlParserError::output(Self, &Logger) -> Unit
 pub fn SqlParserError::to_repr(Self) -> @debug.Repr
 pub fn SqlParserError::to_string(Self) -> String
@@ -56,10 +59,11 @@ pub fn ANSI::supports_string_literal_backslash_escape(Self) -> Bool
 pub fn ANSI::supports_within_after_array_aggregation(Self) -> Bool
 pub impl Dialect for ANSI
 
+#derive(Eq, @debug.Debug)
 pub(all) enum AccessExpr {
   Dot(Expr)
   Subscript(Subscript)
-} derive(Eq, @debug.Debug)
+}
 pub fn AccessExpr::equal(Self, Self) -> Bool
 pub fn AccessExpr::not_equal(Self, Self) -> Bool
 pub fn AccessExpr::output(Self, &Logger) -> Unit
@@ -69,12 +73,13 @@ pub fn AccessExpr::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for AccessExpr
 pub impl Show for AccessExpr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum AlterIndexOperation {
   RenameTo(String)
   SetTablespace(String)
   Reset(Array[String])
   Set(Array[IndexParameter])
-} derive(Eq, @debug.Debug)
+}
 pub fn AlterIndexOperation::equal(Self, Self) -> Bool
 pub fn AlterIndexOperation::not_equal(Self, Self) -> Bool
 pub fn AlterIndexOperation::output(Self, &Logger) -> Unit
@@ -84,11 +89,12 @@ pub fn AlterIndexOperation::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for AlterIndexOperation
 pub impl Show for AlterIndexOperation
 
+#derive(Eq, @debug.Debug)
 pub(all) struct AlterIndexStmt {
   name : String
   if_exists : Bool
   operation : AlterIndexOperation
-} derive(Eq, @debug.Debug)
+}
 pub fn AlterIndexStmt::equal(Self, Self) -> Bool
 pub fn AlterIndexStmt::not_equal(Self, Self) -> Bool
 pub fn AlterIndexStmt::output(Self, &Logger) -> Unit
@@ -98,9 +104,10 @@ pub fn AlterIndexStmt::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for AlterIndexStmt
 pub impl Show for AlterIndexStmt
 
+#derive(Eq, @debug.Debug)
 pub(all) enum AlterTableOperation {
   DropColumn(String, Bool)
-} derive(Eq, @debug.Debug)
+}
 pub fn AlterTableOperation::equal(Self, Self) -> Bool
 pub fn AlterTableOperation::not_equal(Self, Self) -> Bool
 pub fn AlterTableOperation::output(Self, &Logger) -> Unit
@@ -110,11 +117,12 @@ pub fn AlterTableOperation::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for AlterTableOperation
 pub impl Show for AlterTableOperation
 
+#derive(Eq, @debug.Debug)
 pub(all) struct AlterTableStmt {
   table_name : ObjectName
   if_exists : Bool
   operation : AlterTableOperation
-} derive(Eq, @debug.Debug)
+}
 pub fn AlterTableStmt::equal(Self, Self) -> Bool
 pub fn AlterTableStmt::not_equal(Self, Self) -> Bool
 pub fn AlterTableStmt::output(Self, &Logger) -> Unit
@@ -124,10 +132,11 @@ pub fn AlterTableStmt::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for AlterTableStmt
 pub impl Show for AlterTableStmt
 
+#derive(Eq, @debug.Debug)
 pub(all) struct ArrayExpr {
   elem : Array[Expr]
   named : Bool
-} derive(Eq, @debug.Debug)
+}
 pub fn ArrayExpr::equal(Self, Self) -> Bool
 pub fn ArrayExpr::not_equal(Self, Self) -> Bool
 pub fn ArrayExpr::output(Self, &Logger) -> Unit
@@ -137,10 +146,11 @@ pub fn ArrayExpr::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for ArrayExpr
 pub impl Show for ArrayExpr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct Assignment {
   column : String
   value : Expr
-} derive(Eq, @debug.Debug)
+}
 pub fn Assignment::equal(Self, Self) -> Bool
 pub fn Assignment::not_equal(Self, Self) -> Bool
 pub fn Assignment::output(Self, &Logger) -> Unit
@@ -150,10 +160,11 @@ pub fn Assignment::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for Assignment
 pub impl Show for Assignment
 
+#derive(Eq, @debug.Debug)
 pub(all) struct BeginStmt {
   work : Bool
   transaction : Bool
-} derive(Eq, @debug.Debug)
+}
 pub fn BeginStmt::equal(Self, Self) -> Bool
 pub fn BeginStmt::not_equal(Self, Self) -> Bool
 pub fn BeginStmt::output(Self, &Logger) -> Unit
@@ -179,6 +190,7 @@ pub fn BigQuery::supports_string_literal_backslash_escape(Self) -> Bool
 pub fn BigQuery::supports_within_after_array_aggregation(Self) -> Bool
 pub impl Dialect for BigQuery
 
+#derive(Eq, @debug.Debug)
 pub(all) enum BinaryOperator {
   Eq
   Neq
@@ -201,7 +213,7 @@ pub(all) enum BinaryOperator {
   JsonExtractPathText
   JsonContains
   JsonContainedIn
-} derive(Eq, @debug.Debug)
+}
 pub fn BinaryOperator::equal(Self, Self) -> Bool
 pub fn BinaryOperator::get_precedence(Self) -> Precedence
 pub fn BinaryOperator::not_equal(Self, Self) -> Bool
@@ -212,11 +224,12 @@ pub fn BinaryOperator::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for BinaryOperator
 pub impl Show for BinaryOperator
 
+#derive(Eq, @debug.Debug)
 pub(all) struct CaseExpr {
   operand : Expr?
   when_then_clauses : Array[(Expr, Expr)]
   else_expr : Expr?
-} derive(Eq, @debug.Debug)
+}
 pub fn CaseExpr::equal(Self, Self) -> Bool
 pub fn CaseExpr::not_equal(Self, Self) -> Bool
 pub fn CaseExpr::output(Self, &Logger) -> Unit
@@ -242,11 +255,12 @@ pub fn ClickHouse::supports_string_literal_backslash_escape(Self) -> Bool
 pub fn ClickHouse::supports_within_after_array_aggregation(Self) -> Bool
 pub impl Dialect for ClickHouse
 
+#derive(Eq, @debug.Debug)
 pub(all) struct ColumnDef {
   name : String
   data_type : DataType
   options : Array[ColumnDefOption]
-} derive(Eq, @debug.Debug)
+}
 pub fn ColumnDef::equal(Self, Self) -> Bool
 pub fn ColumnDef::not_equal(Self, Self) -> Bool
 pub fn ColumnDef::output(Self, &Logger) -> Unit
@@ -256,12 +270,13 @@ pub fn ColumnDef::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for ColumnDef
 pub impl Show for ColumnDef
 
+#derive(Eq, @debug.Debug)
 pub(all) enum ColumnDefOption {
   NotNull
   Unique
   Default(Expr)
   PrimaryKey
-} derive(Eq, @debug.Debug)
+}
 pub fn ColumnDefOption::equal(Self, Self) -> Bool
 pub fn ColumnDefOption::not_equal(Self, Self) -> Bool
 pub fn ColumnDefOption::output(Self, &Logger) -> Unit
@@ -271,10 +286,11 @@ pub fn ColumnDefOption::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for ColumnDefOption
 pub impl Show for ColumnDefOption
 
+#derive(Eq, @debug.Debug)
 pub(all) struct CommitStmt {
   work : Bool
   transaction : Bool
-} derive(Eq, @debug.Debug)
+}
 pub fn CommitStmt::equal(Self, Self) -> Bool
 pub fn CommitStmt::not_equal(Self, Self) -> Bool
 pub fn CommitStmt::output(Self, &Logger) -> Unit
@@ -284,10 +300,11 @@ pub fn CommitStmt::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for CommitStmt
 pub impl Show for CommitStmt
 
+#derive(Eq, @debug.Debug)
 pub(all) enum ConflictAction {
   DoNothing
   DoUpdate(Array[Assignment], Expr?)
-} derive(Eq, @debug.Debug)
+}
 pub fn ConflictAction::equal(Self, Self) -> Bool
 pub fn ConflictAction::not_equal(Self, Self) -> Bool
 pub fn ConflictAction::output(Self, &Logger) -> Unit
@@ -297,11 +314,12 @@ pub fn ConflictAction::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for ConflictAction
 pub impl Show for ConflictAction
 
+#derive(Eq, @debug.Debug)
 pub(all) enum ConflictTarget {
   Columns(Array[String])
   OnConstraint(String)
   OnExpression(Expr, Expr?)
-} derive(Eq, @debug.Debug)
+}
 pub fn ConflictTarget::equal(Self, Self) -> Bool
 pub fn ConflictTarget::not_equal(Self, Self) -> Bool
 pub fn ConflictTarget::output(Self, &Logger) -> Unit
@@ -311,10 +329,11 @@ pub fn ConflictTarget::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for ConflictTarget
 pub impl Show for ConflictTarget
 
+#derive(Eq, @debug.Debug)
 pub(all) enum CopyDirection {
   To
   From
-} derive(Eq, @debug.Debug)
+}
 pub fn CopyDirection::equal(Self, Self) -> Bool
 pub fn CopyDirection::not_equal(Self, Self) -> Bool
 pub fn CopyDirection::output(Self, &Logger) -> Unit
@@ -324,10 +343,11 @@ pub fn CopyDirection::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for CopyDirection
 pub impl Show for CopyDirection
 
+#derive(Eq, @debug.Debug)
 pub(all) enum CopyForceQuote {
   All
   Columns(Array[String])
-} derive(Eq, @debug.Debug)
+}
 pub fn CopyForceQuote::equal(Self, Self) -> Bool
 pub fn CopyForceQuote::not_equal(Self, Self) -> Bool
 pub fn CopyForceQuote::output(Self, &Logger) -> Unit
@@ -337,11 +357,12 @@ pub fn CopyForceQuote::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for CopyForceQuote
 pub impl Show for CopyForceQuote
 
+#derive(Eq, @debug.Debug)
 pub(all) enum CopyFormat {
   Csv
   Text
   Binary
-} derive(Eq, @debug.Debug)
+}
 pub fn CopyFormat::equal(Self, Self) -> Bool
 pub fn CopyFormat::not_equal(Self, Self) -> Bool
 pub fn CopyFormat::output(Self, &Logger) -> Unit
@@ -351,6 +372,7 @@ pub fn CopyFormat::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for CopyFormat
 pub impl Show for CopyFormat
 
+#derive(Eq, @debug.Debug)
 pub(all) enum CopyOption {
   Format(CopyFormat)
   Delimiter(String)
@@ -362,7 +384,7 @@ pub(all) enum CopyOption {
   ForceNotNull(Array[String])
   ForceNull(Array[String])
   Encoding(String)
-} derive(Eq, @debug.Debug)
+}
 pub fn CopyOption::equal(Self, Self) -> Bool
 pub fn CopyOption::not_equal(Self, Self) -> Bool
 pub fn CopyOption::output(Self, &Logger) -> Unit
@@ -372,10 +394,11 @@ pub fn CopyOption::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for CopyOption
 pub impl Show for CopyOption
 
+#derive(Eq, @debug.Debug)
 pub(all) enum CopySource {
   Table(ObjectName, Array[String]?)
   Query(QueryStmt)
-} derive(Eq, @debug.Debug)
+}
 pub fn CopySource::equal(Self, Self) -> Bool
 pub fn CopySource::not_equal(Self, Self) -> Bool
 pub fn CopySource::output(Self, &Logger) -> Unit
@@ -385,12 +408,13 @@ pub fn CopySource::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for CopySource
 pub impl Show for CopySource
 
+#derive(Eq, @debug.Debug)
 pub(all) struct CopyStmt {
   source : CopySource
   direction : CopyDirection
   target : CopyTarget
   format_options : Array[CopyOption]
-} derive(Eq, @debug.Debug)
+}
 pub fn CopyStmt::equal(Self, Self) -> Bool
 pub fn CopyStmt::not_equal(Self, Self) -> Bool
 pub fn CopyStmt::output(Self, &Logger) -> Unit
@@ -400,12 +424,13 @@ pub fn CopyStmt::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for CopyStmt
 pub impl Show for CopyStmt
 
+#derive(Eq, @debug.Debug)
 pub(all) enum CopyTarget {
   File(String)
   Stdin
   Stdout
   Program(String)
-} derive(Eq, @debug.Debug)
+}
 pub fn CopyTarget::equal(Self, Self) -> Bool
 pub fn CopyTarget::not_equal(Self, Self) -> Bool
 pub fn CopyTarget::output(Self, &Logger) -> Unit
@@ -415,12 +440,13 @@ pub fn CopyTarget::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for CopyTarget
 pub impl Show for CopyTarget
 
+#derive(Eq, @debug.Debug)
 pub(all) struct CreateDatabaseStmt {
   name : String
   if_not_exists : Bool
   character_set : String?
   collate : String?
-} derive(Eq, @debug.Debug)
+}
 pub fn CreateDatabaseStmt::equal(Self, Self) -> Bool
 pub fn CreateDatabaseStmt::not_equal(Self, Self) -> Bool
 pub fn CreateDatabaseStmt::output(Self, &Logger) -> Unit
@@ -430,6 +456,7 @@ pub fn CreateDatabaseStmt::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for CreateDatabaseStmt
 pub impl Show for CreateDatabaseStmt
 
+#derive(Eq, @debug.Debug)
 pub(all) struct CreateFunctionStmt {
   name : String
   parameters : Array[FunctionParameter]
@@ -438,7 +465,7 @@ pub(all) struct CreateFunctionStmt {
   body : String?
   deterministic : Bool
   if_not_exists : Bool
-} derive(Eq, @debug.Debug)
+}
 pub fn CreateFunctionStmt::equal(Self, Self) -> Bool
 pub fn CreateFunctionStmt::not_equal(Self, Self) -> Bool
 pub fn CreateFunctionStmt::output(Self, &Logger) -> Unit
@@ -448,6 +475,7 @@ pub fn CreateFunctionStmt::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for CreateFunctionStmt
 pub impl Show for CreateFunctionStmt
 
+#derive(Eq, @debug.Debug)
 pub(all) struct CreateIndexStmt {
   unique : Bool
   concurrently : Bool
@@ -457,7 +485,7 @@ pub(all) struct CreateIndexStmt {
   index_method : IndexMethod?
   columns : Array[IndexColumn]
   where_clause : Expr?
-} derive(Eq, @debug.Debug)
+}
 pub fn CreateIndexStmt::equal(Self, Self) -> Bool
 pub fn CreateIndexStmt::not_equal(Self, Self) -> Bool
 pub fn CreateIndexStmt::output(Self, &Logger) -> Unit
@@ -467,13 +495,14 @@ pub fn CreateIndexStmt::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for CreateIndexStmt
 pub impl Show for CreateIndexStmt
 
+#derive(Eq, @debug.Debug)
 pub(all) struct CreateProcedureStmt {
   name : String
   parameters : Array[FunctionParameter]
   language : String?
   body : String?
   if_not_exists : Bool
-} derive(Eq, @debug.Debug)
+}
 pub fn CreateProcedureStmt::equal(Self, Self) -> Bool
 pub fn CreateProcedureStmt::not_equal(Self, Self) -> Bool
 pub fn CreateProcedureStmt::output(Self, &Logger) -> Unit
@@ -483,11 +512,12 @@ pub fn CreateProcedureStmt::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for CreateProcedureStmt
 pub impl Show for CreateProcedureStmt
 
+#derive(Eq, @debug.Debug)
 pub(all) struct CreateSchemaStmt {
   name : String
   if_not_exists : Bool
   authorization : String?
-} derive(Eq, @debug.Debug)
+}
 pub fn CreateSchemaStmt::equal(Self, Self) -> Bool
 pub fn CreateSchemaStmt::not_equal(Self, Self) -> Bool
 pub fn CreateSchemaStmt::output(Self, &Logger) -> Unit
@@ -497,6 +527,7 @@ pub fn CreateSchemaStmt::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for CreateSchemaStmt
 pub impl Show for CreateSchemaStmt
 
+#derive(Eq, @debug.Debug)
 pub(all) struct CreateSequenceStmt {
   name : String
   if_not_exists : Bool
@@ -508,7 +539,7 @@ pub(all) struct CreateSequenceStmt {
   cache : Int32?
   cycle : Bool?
   owned_by : SequenceOwnedBy?
-} derive(Eq, @debug.Debug)
+}
 pub fn CreateSequenceStmt::equal(Self, Self) -> Bool
 pub fn CreateSequenceStmt::not_equal(Self, Self) -> Bool
 pub fn CreateSequenceStmt::output(Self, &Logger) -> Unit
@@ -518,10 +549,11 @@ pub fn CreateSequenceStmt::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for CreateSequenceStmt
 pub impl Show for CreateSequenceStmt
 
+#derive(Eq, @debug.Debug)
 pub(all) enum CreateTableDefinition {
   Columns(Array[ColumnDef], Array[TableConstraint])
   AsQuery(QueryStmt)
-} derive(Eq, @debug.Debug)
+}
 pub fn CreateTableDefinition::equal(Self, Self) -> Bool
 pub fn CreateTableDefinition::not_equal(Self, Self) -> Bool
 pub fn CreateTableDefinition::output(Self, &Logger) -> Unit
@@ -531,11 +563,12 @@ pub fn CreateTableDefinition::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for CreateTableDefinition
 pub impl Show for CreateTableDefinition
 
+#derive(Eq, @debug.Debug)
 pub(all) struct CreateTableStmt {
   name : String
   if_not_exists : Bool
   definition : CreateTableDefinition
-} derive(Eq, @debug.Debug)
+}
 pub fn CreateTableStmt::equal(Self, Self) -> Bool
 pub fn CreateTableStmt::not_equal(Self, Self) -> Bool
 pub fn CreateTableStmt::output(Self, &Logger) -> Unit
@@ -545,7 +578,8 @@ pub fn CreateTableStmt::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for CreateTableStmt
 pub impl Show for CreateTableStmt
 
-type CreateViewStmt derive(Eq, @debug.Debug)
+#derive(Eq, @debug.Debug)
+type CreateViewStmt
 pub fn CreateViewStmt::equal(Self, Self) -> Bool
 pub fn CreateViewStmt::not_equal(Self, Self) -> Bool
 pub fn CreateViewStmt::output(Self, &Logger) -> Unit
@@ -555,11 +589,12 @@ pub fn CreateViewStmt::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for CreateViewStmt
 pub impl Show for CreateViewStmt
 
+#derive(Eq, @debug.Debug)
 pub(all) struct Cte {
   name : String
   query : QueryStmt
   columns : Array[String]?
-} derive(Eq, @debug.Debug)
+}
 pub fn Cte::equal(Self, Self) -> Bool
 pub fn Cte::not_equal(Self, Self) -> Bool
 pub fn Cte::output(Self, &Logger) -> Unit
@@ -569,6 +604,7 @@ pub fn Cte::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for Cte
 pub impl Show for Cte
 
+#derive(Eq, @debug.Debug)
 pub(all) enum DataType {
   Integer
   Smallint
@@ -582,7 +618,7 @@ pub(all) enum DataType {
   Boolean
   Timestamp
   Blob
-} derive(Eq, @debug.Debug)
+}
 pub fn DataType::equal(Self, Self) -> Bool
 pub fn DataType::not_equal(Self, Self) -> Bool
 pub fn DataType::output(Self, &Logger) -> Unit
@@ -592,6 +628,7 @@ pub fn DataType::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for DataType
 pub impl Show for DataType
 
+#derive(Eq, @debug.Debug)
 pub(all) enum DatetimeUnit {
   Year
   Month
@@ -599,7 +636,7 @@ pub(all) enum DatetimeUnit {
   Hour
   Minute
   Second
-} derive(Eq, @debug.Debug)
+}
 pub fn DatetimeUnit::equal(Self, Self) -> Bool
 pub fn DatetimeUnit::not_equal(Self, Self) -> Bool
 pub fn DatetimeUnit::output(Self, &Logger) -> Unit
@@ -609,10 +646,11 @@ pub fn DatetimeUnit::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for DatetimeUnit
 pub impl Show for DatetimeUnit
 
+#derive(Eq, @debug.Debug)
 pub(all) struct DeallocateStmt {
   name : String
   prepare : Bool
-} derive(Eq, @debug.Debug)
+}
 pub fn DeallocateStmt::equal(Self, Self) -> Bool
 pub fn DeallocateStmt::not_equal(Self, Self) -> Bool
 pub fn DeallocateStmt::output(Self, &Logger) -> Unit
@@ -622,10 +660,11 @@ pub fn DeallocateStmt::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for DeallocateStmt
 pub impl Show for DeallocateStmt
 
+#derive(Eq, @debug.Debug)
 pub(all) struct DeleteStmt {
   table_name : ObjectName
   where_clause : Expr?
-} derive(Eq, @debug.Debug)
+}
 pub fn DeleteStmt::equal(Self, Self) -> Bool
 pub fn DeleteStmt::not_equal(Self, Self) -> Bool
 pub fn DeleteStmt::output(Self, &Logger) -> Unit
@@ -635,12 +674,13 @@ pub fn DeleteStmt::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for DeleteStmt
 pub impl Show for DeleteStmt
 
+#derive(Eq, @debug.Debug)
 pub(all) struct DropIndexStmt {
   name : String
   if_exists : Bool
   concurrently : Bool
   table_name : ObjectName?
-} derive(Eq, @debug.Debug)
+}
 pub fn DropIndexStmt::equal(Self, Self) -> Bool
 pub fn DropIndexStmt::not_equal(Self, Self) -> Bool
 pub fn DropIndexStmt::output(Self, &Logger) -> Unit
@@ -650,10 +690,11 @@ pub fn DropIndexStmt::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for DropIndexStmt
 pub impl Show for DropIndexStmt
 
+#derive(Eq, @debug.Debug)
 pub(all) struct DropTableStmt {
   table_name : ObjectName
   if_exists : Bool
-} derive(Eq, @debug.Debug)
+}
 pub fn DropTableStmt::equal(Self, Self) -> Bool
 pub fn DropTableStmt::not_equal(Self, Self) -> Bool
 pub fn DropTableStmt::output(Self, &Logger) -> Unit
@@ -663,9 +704,10 @@ pub fn DropTableStmt::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for DropTableStmt
 pub impl Show for DropTableStmt
 
+#derive(Eq, @debug.Debug)
 pub(all) struct DropViewStmt {
   name : String
-} derive(Eq, @debug.Debug)
+}
 pub fn DropViewStmt::equal(Self, Self) -> Bool
 pub fn DropViewStmt::not_equal(Self, Self) -> Bool
 pub fn DropViewStmt::output(Self, &Logger) -> Unit
@@ -691,10 +733,11 @@ pub fn DuckDB::supports_string_literal_backslash_escape(Self) -> Bool
 pub fn DuckDB::supports_within_after_array_aggregation(Self) -> Bool
 pub impl Dialect for DuckDB
 
+#derive(Eq, @debug.Debug)
 pub(all) enum DuplicateTreatment {
   Distinct
   All
-} derive(Eq, @debug.Debug)
+}
 pub fn DuplicateTreatment::equal(Self, Self) -> Bool
 pub fn DuplicateTreatment::not_equal(Self, Self) -> Bool
 pub fn DuplicateTreatment::output(Self, &Logger) -> Unit
@@ -704,13 +747,14 @@ pub fn DuplicateTreatment::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for DuplicateTreatment
 pub impl Show for DuplicateTreatment
 
+#derive(Eq, @debug.Debug)
 pub(all) struct ExecuteStmt {
   name : ObjectName?
   parameters : Array[Expr]
   has_parentheses : Bool
   into : Array[String]
   using_exprs : Array[Expr]
-} derive(Eq, @debug.Debug)
+}
 pub fn ExecuteStmt::equal(Self, Self) -> Bool
 pub fn ExecuteStmt::not_equal(Self, Self) -> Bool
 pub fn ExecuteStmt::output(Self, &Logger) -> Unit
@@ -720,6 +764,7 @@ pub fn ExecuteStmt::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for ExecuteStmt
 pub impl Show for ExecuteStmt
 
+#derive(Eq, @debug.Debug)
 pub(all) enum Expr {
   Identifier(String)
   CompoundIdentifier(Array[String])
@@ -744,7 +789,7 @@ pub(all) enum Expr {
   Array(ArrayExpr)
   CompoundFieldAccess(Expr, Array[AccessExpr])
   WindowFunction(String, DuplicateTreatment?, Array[Expr], WindowSpec)
-} derive(Eq, @debug.Debug)
+}
 pub fn Expr::equal(Self, Self) -> Bool
 pub fn Expr::not_equal(Self, Self) -> Bool
 pub fn Expr::output(Self, &Logger) -> Unit
@@ -754,11 +799,12 @@ pub fn Expr::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for Expr
 pub impl Show for Expr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct FunctionParameter {
   name : String
   param_type : DataType
   mode : ParameterMode?
-} derive(Eq, @debug.Debug)
+}
 pub fn FunctionParameter::equal(Self, Self) -> Bool
 pub fn FunctionParameter::not_equal(Self, Self) -> Bool
 pub fn FunctionParameter::output(Self, &Logger) -> Unit
@@ -784,12 +830,13 @@ pub fn Generic::supports_string_literal_backslash_escape(Self) -> Bool
 pub fn Generic::supports_within_after_array_aggregation(Self) -> Bool
 pub impl Dialect for Generic
 
+#derive(Eq, @debug.Debug)
 pub(all) struct GrantStmt {
   privileges : Array[Privilege]
   objects : Array[ObjectName]
   grantees : Array[String]
   with_grant_option : Bool
-} derive(Eq, @debug.Debug)
+}
 pub fn GrantStmt::equal(Self, Self) -> Bool
 pub fn GrantStmt::not_equal(Self, Self) -> Bool
 pub fn GrantStmt::output(Self, &Logger) -> Unit
@@ -799,11 +846,12 @@ pub fn GrantStmt::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for GrantStmt
 pub impl Show for GrantStmt
 
+#derive(Eq, @debug.Debug)
 pub(all) struct IndexColumn {
   name : Expr
   asc : Bool?
   nulls_first : Bool?
-} derive(Eq, @debug.Debug)
+}
 pub fn IndexColumn::equal(Self, Self) -> Bool
 pub fn IndexColumn::not_equal(Self, Self) -> Bool
 pub fn IndexColumn::output(Self, &Logger) -> Unit
@@ -813,6 +861,7 @@ pub fn IndexColumn::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for IndexColumn
 pub impl Show for IndexColumn
 
+#derive(Eq, @debug.Debug)
 pub(all) enum IndexMethod {
   Btree
   Hash
@@ -820,7 +869,7 @@ pub(all) enum IndexMethod {
   Gist
   Spgist
   Brin
-} derive(Eq, @debug.Debug)
+}
 pub fn IndexMethod::equal(Self, Self) -> Bool
 pub fn IndexMethod::not_equal(Self, Self) -> Bool
 pub fn IndexMethod::output(Self, &Logger) -> Unit
@@ -830,10 +879,11 @@ pub fn IndexMethod::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for IndexMethod
 pub impl Show for IndexMethod
 
+#derive(Eq, @debug.Debug)
 pub(all) struct IndexParameter {
   name : String
   value : String
-} derive(Eq, @debug.Debug)
+}
 pub fn IndexParameter::equal(Self, Self) -> Bool
 pub fn IndexParameter::not_equal(Self, Self) -> Bool
 pub fn IndexParameter::output(Self, &Logger) -> Unit
@@ -843,10 +893,11 @@ pub fn IndexParameter::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for IndexParameter
 pub impl Show for IndexParameter
 
+#derive(Eq, @debug.Debug)
 pub(all) enum InsertSource {
   Values(Array[Array[Expr]])
   Query(QueryStmt)
-} derive(Eq, @debug.Debug)
+}
 pub fn InsertSource::equal(Self, Self) -> Bool
 pub fn InsertSource::not_equal(Self, Self) -> Bool
 pub fn InsertSource::output(Self, &Logger) -> Unit
@@ -856,13 +907,14 @@ pub fn InsertSource::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for InsertSource
 pub impl Show for InsertSource
 
+#derive(Eq, @debug.Debug)
 pub(all) struct InsertStmt {
   table_name : ObjectName
   columns : Array[String]
   source : InsertSource
   or : SqliteOnConflict?
   on : OnInsert?
-} derive(Eq, @debug.Debug)
+}
 pub fn InsertStmt::equal(Self, Self) -> Bool
 pub fn InsertStmt::not_equal(Self, Self) -> Bool
 pub fn InsertStmt::output(Self, &Logger) -> Unit
@@ -872,10 +924,11 @@ pub fn InsertStmt::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for InsertStmt
 pub impl Show for InsertStmt
 
+#derive(Eq, @debug.Debug)
 pub(all) enum IntervalQualifier {
   Single(PrimaryDatetimeField)
   Range(PrimaryDatetimeField, PrimaryDatetimeField)
-} derive(Eq, @debug.Debug)
+}
 pub fn IntervalQualifier::equal(Self, Self) -> Bool
 pub fn IntervalQualifier::not_equal(Self, Self) -> Bool
 pub fn IntervalQualifier::output(Self, &Logger) -> Unit
@@ -885,10 +938,11 @@ pub fn IntervalQualifier::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for IntervalQualifier
 pub impl Show for IntervalQualifier
 
+#derive(Eq, @debug.Debug)
 pub(all) struct Join {
   table_ref : TableRef
   join_operator : JoinOperator
-} derive(Eq, @debug.Debug)
+}
 pub fn Join::equal(Self, Self) -> Bool
 pub fn Join::not_equal(Self, Self) -> Bool
 pub fn Join::output(Self, &Logger) -> Unit
@@ -898,11 +952,12 @@ pub fn Join::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for Join
 pub impl Show for Join
 
+#derive(Eq, @debug.Debug)
 pub(all) enum JoinConstraint {
   On(Expr)
   Using(Array[String])
   Non
-} derive(Eq, @debug.Debug)
+}
 pub fn JoinConstraint::equal(Self, Self) -> Bool
 pub fn JoinConstraint::not_equal(Self, Self) -> Bool
 pub fn JoinConstraint::output(Self, &Logger) -> Unit
@@ -912,6 +967,7 @@ pub fn JoinConstraint::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for JoinConstraint
 pub impl Show for JoinConstraint
 
+#derive(Eq, @debug.Debug)
 pub(all) enum JoinOperator {
   Join(JoinConstraint)
   Left(JoinConstraint)
@@ -922,7 +978,7 @@ pub(all) enum JoinOperator {
   FullOuter(JoinConstraint)
   Inner(JoinConstraint)
   Cross
-} derive(Eq, @debug.Debug)
+}
 pub fn JoinOperator::equal(Self, Self) -> Bool
 pub fn JoinOperator::not_equal(Self, Self) -> Bool
 pub fn JoinOperator::output(Self, &Logger) -> Unit
@@ -932,6 +988,7 @@ pub fn JoinOperator::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for JoinOperator
 pub impl Show for JoinOperator
 
+#derive(Eq, @debug.Debug)
 pub(all) enum Keyword {
   Select
   From
@@ -1146,7 +1203,7 @@ pub(all) enum Keyword {
   Cycle
   Owned
   No
-} derive(Eq, @debug.Debug)
+}
 pub fn Keyword::equal(Self, Self) -> Bool
 pub fn Keyword::not_equal(Self, Self) -> Bool
 pub fn Keyword::output(Self, &Logger) -> Unit
@@ -1154,13 +1211,14 @@ pub fn Keyword::to_repr(Self) -> @debug.Repr
 pub fn Keyword::to_string(Self) -> String
 pub impl Show for Keyword
 
+#derive(Eq, @debug.Debug)
 pub(all) enum Literal {
   Integer(Int32)
   Double(Double)
   String(String)
   Boolean(Bool)
   Null
-} derive(Eq, @debug.Debug)
+}
 pub fn Literal::equal(Self, Self) -> Bool
 pub fn Literal::not_equal(Self, Self) -> Bool
 pub fn Literal::output(Self, &Logger) -> Unit
@@ -1170,10 +1228,11 @@ pub fn Literal::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for Literal
 pub impl Show for Literal
 
+#derive(Eq, @debug.Debug)
 pub(all) enum LoadDataDuplicateHandling {
   Replace
   Ignore
-} derive(Eq, @debug.Debug)
+}
 pub fn LoadDataDuplicateHandling::equal(Self, Self) -> Bool
 pub fn LoadDataDuplicateHandling::not_equal(Self, Self) -> Bool
 pub fn LoadDataDuplicateHandling::output(Self, &Logger) -> Unit
@@ -1183,12 +1242,13 @@ pub fn LoadDataDuplicateHandling::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for LoadDataDuplicateHandling
 pub impl Show for LoadDataDuplicateHandling
 
+#derive(Eq, @debug.Debug)
 pub(all) struct LoadDataFieldsOptions {
   terminated_by : String?
   enclosed_by : String?
   optionally_enclosed : Bool
   escaped_by : String?
-} derive(Eq, @debug.Debug)
+}
 pub fn LoadDataFieldsOptions::equal(Self, Self) -> Bool
 pub fn LoadDataFieldsOptions::not_equal(Self, Self) -> Bool
 pub fn LoadDataFieldsOptions::output(Self, &Logger) -> Unit
@@ -1198,10 +1258,11 @@ pub fn LoadDataFieldsOptions::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for LoadDataFieldsOptions
 pub impl Show for LoadDataFieldsOptions
 
+#derive(Eq, @debug.Debug)
 pub(all) struct LoadDataLinesOptions {
   starting_by : String?
   terminated_by : String?
-} derive(Eq, @debug.Debug)
+}
 pub fn LoadDataLinesOptions::equal(Self, Self) -> Bool
 pub fn LoadDataLinesOptions::not_equal(Self, Self) -> Bool
 pub fn LoadDataLinesOptions::output(Self, &Logger) -> Unit
@@ -1211,6 +1272,7 @@ pub fn LoadDataLinesOptions::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for LoadDataLinesOptions
 pub impl Show for LoadDataLinesOptions
 
+#derive(Eq, @debug.Debug)
 pub(all) struct LoadDataStmt {
   is_local : Bool
   filename : String
@@ -1222,7 +1284,7 @@ pub(all) struct LoadDataStmt {
   ignore_lines : Int32?
   columns : Array[String]?
   set_assignments : Array[Assignment]?
-} derive(Eq, @debug.Debug)
+}
 pub fn LoadDataStmt::equal(Self, Self) -> Bool
 pub fn LoadDataStmt::not_equal(Self, Self) -> Bool
 pub fn LoadDataStmt::output(Self, &Logger) -> Unit
@@ -1232,11 +1294,12 @@ pub fn LoadDataStmt::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for LoadDataStmt
 pub impl Show for LoadDataStmt
 
+#derive(Eq, @debug.Debug)
 pub(all) enum MergeAction {
   Insert(Array[String], Array[Expr])
   Update(Array[Assignment])
   Delete
-} derive(Eq, @debug.Debug)
+}
 pub fn MergeAction::equal(Self, Self) -> Bool
 pub fn MergeAction::not_equal(Self, Self) -> Bool
 pub fn MergeAction::output(Self, &Logger) -> Unit
@@ -1246,10 +1309,11 @@ pub fn MergeAction::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for MergeAction
 pub impl Show for MergeAction
 
+#derive(Eq, @debug.Debug)
 pub(all) enum MergeMatchType {
   Matched
   NotMatched
-} derive(Eq, @debug.Debug)
+}
 pub fn MergeMatchType::equal(Self, Self) -> Bool
 pub fn MergeMatchType::not_equal(Self, Self) -> Bool
 pub fn MergeMatchType::output(Self, &Logger) -> Unit
@@ -1259,10 +1323,11 @@ pub fn MergeMatchType::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for MergeMatchType
 pub impl Show for MergeMatchType
 
+#derive(Eq, @debug.Debug)
 pub(all) enum MergeSource {
   Table(ObjectName)
   Query(QueryStmt)
-} derive(Eq, @debug.Debug)
+}
 pub fn MergeSource::equal(Self, Self) -> Bool
 pub fn MergeSource::not_equal(Self, Self) -> Bool
 pub fn MergeSource::output(Self, &Logger) -> Unit
@@ -1272,6 +1337,7 @@ pub fn MergeSource::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for MergeSource
 pub impl Show for MergeSource
 
+#derive(Eq, @debug.Debug)
 pub(all) struct MergeStmt {
   target_table : ObjectName
   target_alias : String?
@@ -1279,7 +1345,7 @@ pub(all) struct MergeStmt {
   source_alias : String?
   join_condition : Expr
   when_clauses : Array[MergeWhenClause]
-} derive(Eq, @debug.Debug)
+}
 pub fn MergeStmt::equal(Self, Self) -> Bool
 pub fn MergeStmt::not_equal(Self, Self) -> Bool
 pub fn MergeStmt::output(Self, &Logger) -> Unit
@@ -1289,11 +1355,12 @@ pub fn MergeStmt::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for MergeStmt
 pub impl Show for MergeStmt
 
+#derive(Eq, @debug.Debug)
 pub(all) struct MergeWhenClause {
   match_type : MergeMatchType
   condition : Expr?
   action : MergeAction
-} derive(Eq, @debug.Debug)
+}
 pub fn MergeWhenClause::equal(Self, Self) -> Bool
 pub fn MergeWhenClause::not_equal(Self, Self) -> Bool
 pub fn MergeWhenClause::output(Self, &Logger) -> Unit
@@ -1319,9 +1386,10 @@ pub fn MySQL::supports_string_literal_backslash_escape(Self) -> Bool
 pub fn MySQL::supports_within_after_array_aggregation(Self) -> Bool
 pub impl Dialect for MySQL
 
+#derive(Eq, @debug.Debug)
 pub(all) struct ObjectName {
   parts : Array[String]
-} derive(Eq, @debug.Debug)
+}
 pub fn ObjectName::equal(Self, Self) -> Bool
 pub fn ObjectName::not_equal(Self, Self) -> Bool
 pub fn ObjectName::output(Self, &Logger) -> Unit
@@ -1331,10 +1399,11 @@ pub fn ObjectName::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for ObjectName
 pub impl Show for ObjectName
 
+#derive(Eq, @debug.Debug)
 pub(all) struct OnConflictClause {
   conflict_target : ConflictTarget?
   conflict_action : ConflictAction
-} derive(Eq, @debug.Debug)
+}
 pub fn OnConflictClause::equal(Self, Self) -> Bool
 pub fn OnConflictClause::not_equal(Self, Self) -> Bool
 pub fn OnConflictClause::output(Self, &Logger) -> Unit
@@ -1344,10 +1413,11 @@ pub fn OnConflictClause::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for OnConflictClause
 pub impl Show for OnConflictClause
 
+#derive(Eq, @debug.Debug)
 pub(all) enum OnInsert {
   DuplicateKeyUpdate(Array[Assignment])
   OnConflict(OnConflictClause)
-} derive(Eq, @debug.Debug)
+}
 pub fn OnInsert::equal(Self, Self) -> Bool
 pub fn OnInsert::not_equal(Self, Self) -> Bool
 pub fn OnInsert::output(Self, &Logger) -> Unit
@@ -1357,11 +1427,12 @@ pub fn OnInsert::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for OnInsert
 pub impl Show for OnInsert
 
+#derive(Eq, @debug.Debug)
 pub(all) struct OrderByExpr {
   expr : Expr
   asc : Bool?
   nulls_first : Bool?
-} derive(Eq, @debug.Debug)
+}
 pub fn OrderByExpr::equal(Self, Self) -> Bool
 pub fn OrderByExpr::not_equal(Self, Self) -> Bool
 pub fn OrderByExpr::output(Self, &Logger) -> Unit
@@ -1371,11 +1442,12 @@ pub fn OrderByExpr::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for OrderByExpr
 pub impl Show for OrderByExpr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum ParameterMode {
   In
   Out
   InOut
-} derive(Eq, @debug.Debug)
+}
 pub fn ParameterMode::equal(Self, Self) -> Bool
 pub fn ParameterMode::not_equal(Self, Self) -> Bool
 pub fn ParameterMode::output(Self, &Logger) -> Unit
@@ -1418,11 +1490,12 @@ pub(all) enum Precedence {
 }
 pub fn Precedence::value(Self) -> Int32
 
+#derive(Eq, @debug.Debug)
 pub(all) struct PrepareStmt {
   name : String
   data_types : Array[DataType]
   statement : Statement
-} derive(Eq, @debug.Debug)
+}
 pub fn PrepareStmt::equal(Self, Self) -> Bool
 pub fn PrepareStmt::not_equal(Self, Self) -> Bool
 pub fn PrepareStmt::output(Self, &Logger) -> Unit
@@ -1432,7 +1505,8 @@ pub fn PrepareStmt::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for PrepareStmt
 pub impl Show for PrepareStmt
 
-type PrimaryDatetimeField derive(Eq, @debug.Debug)
+#derive(Eq, @debug.Debug)
+type PrimaryDatetimeField
 pub fn PrimaryDatetimeField::equal(Self, Self) -> Bool
 pub fn PrimaryDatetimeField::not_equal(Self, Self) -> Bool
 pub fn PrimaryDatetimeField::output(Self, &Logger) -> Unit
@@ -1442,6 +1516,7 @@ pub fn PrimaryDatetimeField::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for PrimaryDatetimeField
 pub impl Show for PrimaryDatetimeField
 
+#derive(Eq, @debug.Debug)
 pub(all) enum Privilege {
   Select(Array[String]?)
   Insert(Array[String]?)
@@ -1457,7 +1532,7 @@ pub(all) enum Privilege {
   Execute
   Connect
   Temporary
-} derive(Eq, @debug.Debug)
+}
 pub fn Privilege::equal(Self, Self) -> Bool
 pub fn Privilege::not_equal(Self, Self) -> Bool
 pub fn Privilege::output(Self, &Logger) -> Unit
@@ -1467,11 +1542,12 @@ pub fn Privilege::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for Privilege
 pub impl Show for Privilege
 
+#derive(Eq, @debug.Debug)
 pub(all) enum Projection {
   Wildcard
   UnamedExpr(Expr)
   AliasedExpr(Expr, String)
-} derive(Eq, @debug.Debug)
+}
 pub fn Projection::equal(Self, Self) -> Bool
 pub fn Projection::not_equal(Self, Self) -> Bool
 pub fn Projection::output(Self, &Logger) -> Unit
@@ -1481,13 +1557,14 @@ pub fn Projection::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for Projection
 pub impl Show for Projection
 
+#derive(Eq, @debug.Debug)
 pub(all) struct QueryStmt {
   with_clause : Array[Cte]?
   body : SetExpr
   order_by : Array[OrderByExpr]
   limit : Expr?
   offset : Expr?
-} derive(Eq, @debug.Debug)
+}
 pub fn QueryStmt::equal(Self, Self) -> Bool
 pub fn QueryStmt::not_equal(Self, Self) -> Bool
 pub fn QueryStmt::output(Self, &Logger) -> Unit
@@ -1513,10 +1590,11 @@ pub fn Redshift::supports_string_literal_backslash_escape(Self) -> Bool
 pub fn Redshift::supports_within_after_array_aggregation(Self) -> Bool
 pub impl Dialect for Redshift
 
+#derive(Eq, @debug.Debug)
 pub(all) struct ReleaseSavepointStmt {
   savepoint_keyword : Bool
   name : String
-} derive(Eq, @debug.Debug)
+}
 pub fn ReleaseSavepointStmt::equal(Self, Self) -> Bool
 pub fn ReleaseSavepointStmt::not_equal(Self, Self) -> Bool
 pub fn ReleaseSavepointStmt::output(Self, &Logger) -> Unit
@@ -1526,10 +1604,11 @@ pub fn ReleaseSavepointStmt::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for ReleaseSavepointStmt
 pub impl Show for ReleaseSavepointStmt
 
+#derive(Eq, @debug.Debug)
 pub(all) enum RevokeOption {
   Restrict
   Cascade
-} derive(Eq, @debug.Debug)
+}
 pub fn RevokeOption::equal(Self, Self) -> Bool
 pub fn RevokeOption::not_equal(Self, Self) -> Bool
 pub fn RevokeOption::output(Self, &Logger) -> Unit
@@ -1539,13 +1618,14 @@ pub fn RevokeOption::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for RevokeOption
 pub impl Show for RevokeOption
 
+#derive(Eq, @debug.Debug)
 pub(all) struct RevokeStmt {
   grant_option_for : Bool
   privileges : Array[Privilege]
   objects : Array[ObjectName]
   grantees : Array[String]
   cascade : RevokeOption?
-} derive(Eq, @debug.Debug)
+}
 pub fn RevokeStmt::equal(Self, Self) -> Bool
 pub fn RevokeStmt::not_equal(Self, Self) -> Bool
 pub fn RevokeStmt::output(Self, &Logger) -> Unit
@@ -1555,11 +1635,12 @@ pub fn RevokeStmt::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for RevokeStmt
 pub impl Show for RevokeStmt
 
+#derive(Eq, @debug.Debug)
 pub(all) struct RollbackStmt {
   work : Bool
   transaction : Bool
   savepoint : String?
-} derive(Eq, @debug.Debug)
+}
 pub fn RollbackStmt::equal(Self, Self) -> Bool
 pub fn RollbackStmt::not_equal(Self, Self) -> Bool
 pub fn RollbackStmt::output(Self, &Logger) -> Unit
@@ -1585,9 +1666,10 @@ pub fn SQLite::supports_string_literal_backslash_escape(Self) -> Bool
 pub fn SQLite::supports_within_after_array_aggregation(Self) -> Bool
 pub impl Dialect for SQLite
 
+#derive(Eq, @debug.Debug)
 pub(all) struct SavepointStmt {
   name : String
-} derive(Eq, @debug.Debug)
+}
 pub fn SavepointStmt::equal(Self, Self) -> Bool
 pub fn SavepointStmt::not_equal(Self, Self) -> Bool
 pub fn SavepointStmt::output(Self, &Logger) -> Unit
@@ -1597,7 +1679,8 @@ pub fn SavepointStmt::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for SavepointStmt
 pub impl Show for SavepointStmt
 
-type SelectStmt derive(Eq, @debug.Debug)
+#derive(Eq, @debug.Debug)
+type SelectStmt
 pub fn SelectStmt::equal(Self, Self) -> Bool
 pub fn SelectStmt::not_equal(Self, Self) -> Bool
 pub fn SelectStmt::output(Self, &Logger) -> Unit
@@ -1607,10 +1690,11 @@ pub fn SelectStmt::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for SelectStmt
 pub impl Show for SelectStmt
 
+#derive(Eq, @debug.Debug)
 pub(all) enum SequenceLimit {
   Value(Int32)
   NoLimit
-} derive(Eq, @debug.Debug)
+}
 pub fn SequenceLimit::equal(Self, Self) -> Bool
 pub fn SequenceLimit::not_equal(Self, Self) -> Bool
 pub fn SequenceLimit::output(Self, &Logger) -> Unit
@@ -1620,10 +1704,11 @@ pub fn SequenceLimit::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for SequenceLimit
 pub impl Show for SequenceLimit
 
+#derive(Eq, @debug.Debug)
 pub(all) enum SequenceOwnedBy {
   Column(ObjectName, String)
   ByNone
-} derive(Eq, @debug.Debug)
+}
 pub fn SequenceOwnedBy::equal(Self, Self) -> Bool
 pub fn SequenceOwnedBy::not_equal(Self, Self) -> Bool
 pub fn SequenceOwnedBy::output(Self, &Logger) -> Unit
@@ -1633,10 +1718,11 @@ pub fn SequenceOwnedBy::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for SequenceOwnedBy
 pub impl Show for SequenceOwnedBy
 
+#derive(Eq, @debug.Debug)
 pub(all) struct SetAssignment {
   variable : String
   value : Expr
-} derive(Eq, @debug.Debug)
+}
 pub fn SetAssignment::equal(Self, Self) -> Bool
 pub fn SetAssignment::not_equal(Self, Self) -> Bool
 pub fn SetAssignment::output(Self, &Logger) -> Unit
@@ -1646,7 +1732,8 @@ pub fn SetAssignment::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for SetAssignment
 pub impl Show for SetAssignment
 
-type SetExpr derive(Eq, @debug.Debug)
+#derive(Eq, @debug.Debug)
+type SetExpr
 pub fn SetExpr::equal(Self, Self) -> Bool
 pub fn SetExpr::not_equal(Self, Self) -> Bool
 pub fn SetExpr::output(Self, &Logger) -> Unit
@@ -1654,7 +1741,8 @@ pub fn SetExpr::to_repr(Self) -> @debug.Repr
 pub fn SetExpr::to_string(Self) -> String
 pub impl Show for SetExpr
 
-type SetOperator derive(Eq, @debug.Debug)
+#derive(Eq, @debug.Debug)
+type SetOperator
 pub fn SetOperator::equal(Self, Self) -> Bool
 pub fn SetOperator::not_equal(Self, Self) -> Bool
 pub fn SetOperator::output(Self, &Logger) -> Unit
@@ -1664,12 +1752,13 @@ pub fn SetOperator::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for SetOperator
 pub impl Show for SetOperator
 
+#derive(Eq, @debug.Debug)
 pub(all) enum SetScope {
   Global
   Session
   UserVar
   Local
-} derive(Eq, @debug.Debug)
+}
 pub fn SetScope::equal(Self, Self) -> Bool
 pub fn SetScope::not_equal(Self, Self) -> Bool
 pub fn SetScope::output(Self, &Logger) -> Unit
@@ -1677,10 +1766,11 @@ pub fn SetScope::to_repr(Self) -> @debug.Repr
 pub fn SetScope::to_string(Self) -> String
 pub impl Show for SetScope
 
+#derive(Eq, @debug.Debug)
 pub(all) struct SetStmt {
   scope : SetScope
   assignments : Array[SetAssignment]
-} derive(Eq, @debug.Debug)
+}
 pub fn SetStmt::equal(Self, Self) -> Bool
 pub fn SetStmt::not_equal(Self, Self) -> Bool
 pub fn SetStmt::output(Self, &Logger) -> Unit
@@ -1690,10 +1780,11 @@ pub fn SetStmt::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for SetStmt
 pub impl Show for SetStmt
 
+#derive(Eq, @debug.Debug)
 pub(all) enum ShowFilter {
   Like(String)
   Where(Expr)
-} derive(Eq, @debug.Debug)
+}
 pub fn ShowFilter::equal(Self, Self) -> Bool
 pub fn ShowFilter::not_equal(Self, Self) -> Bool
 pub fn ShowFilter::output(Self, &Logger) -> Unit
@@ -1703,6 +1794,7 @@ pub fn ShowFilter::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for ShowFilter
 pub impl Show for ShowFilter
 
+#derive(Eq, @debug.Debug)
 pub(all) struct ShowStmt {
   show_type : ShowType
   object : ObjectName?
@@ -1710,7 +1802,7 @@ pub(all) struct ShowStmt {
   extended : Bool
   full : Bool
   global_scope : Bool
-} derive(Eq, @debug.Debug)
+}
 pub fn ShowStmt::equal(Self, Self) -> Bool
 pub fn ShowStmt::not_equal(Self, Self) -> Bool
 pub fn ShowStmt::output(Self, &Logger) -> Unit
@@ -1720,6 +1812,7 @@ pub fn ShowStmt::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for ShowStmt
 pub impl Show for ShowStmt
 
+#derive(Eq, @debug.Debug)
 pub(all) enum ShowType {
   Tables
   Columns
@@ -1736,7 +1829,7 @@ pub(all) enum ShowType {
   CreateProcedure
   CreateEvent
   CreateTrigger
-} derive(Eq, @debug.Debug)
+}
 pub fn ShowType::equal(Self, Self) -> Bool
 pub fn ShowType::not_equal(Self, Self) -> Bool
 pub fn ShowType::output(Self, &Logger) -> Unit
@@ -1762,13 +1855,14 @@ pub fn Snowflake::supports_string_literal_backslash_escape(Self) -> Bool
 pub fn Snowflake::supports_within_after_array_aggregation(Self) -> Bool
 pub impl Dialect for Snowflake
 
+#derive(Eq, @debug.Debug)
 pub(all) enum SqliteOnConflict {
   Rollback
   Abort
   Fail
   Ignore
   Replace
-} derive(Eq, @debug.Debug)
+}
 pub fn SqliteOnConflict::equal(Self, Self) -> Bool
 pub fn SqliteOnConflict::not_equal(Self, Self) -> Bool
 pub fn SqliteOnConflict::output(Self, &Logger) -> Unit
@@ -1778,6 +1872,7 @@ pub fn SqliteOnConflict::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for SqliteOnConflict
 pub impl Show for SqliteOnConflict
 
+#derive(Eq, @debug.Debug)
 pub(all) enum Statement {
   Query(QueryStmt)
   CreateTable(CreateTableStmt)
@@ -1817,7 +1912,7 @@ pub(all) enum Statement {
   ReleaseSavepoint(ReleaseSavepointStmt)
   Grant(GrantStmt)
   Revoke(RevokeStmt)
-} derive(Eq, @debug.Debug)
+}
 pub fn Statement::equal(Self, Self) -> Bool
 pub fn Statement::not_equal(Self, Self) -> Bool
 pub fn Statement::output(Self, &Logger) -> Unit
@@ -1827,9 +1922,10 @@ pub fn Statement::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for Statement
 pub impl Show for Statement
 
+#derive(Eq, @debug.Debug)
 pub(all) struct Statements {
   stmts : Array[Statement]
-} derive(Eq, @debug.Debug)
+}
 pub fn Statements::equal(Self, Self) -> Bool
 #alias("_[_]")
 pub fn Statements::get(Self, Int32) -> Statement
@@ -1841,10 +1937,11 @@ pub fn Statements::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for Statements
 pub impl Show for Statements
 
+#derive(Eq, @debug.Debug)
 pub(all) enum Subscript {
   Index(Expr)
   Slice(Expr?, Expr?, Expr?)
-} derive(Eq, @debug.Debug)
+}
 pub fn Subscript::equal(Self, Self) -> Bool
 pub fn Subscript::not_equal(Self, Self) -> Bool
 pub fn Subscript::output(Self, &Logger) -> Unit
@@ -1854,10 +1951,11 @@ pub fn Subscript::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for Subscript
 pub impl Show for Subscript
 
+#derive(Eq, @debug.Debug)
 pub(all) struct TableAlias {
   name : String
   columns : Array[String]
-} derive(Eq, @debug.Debug)
+}
 pub fn TableAlias::equal(Self, Self) -> Bool
 pub fn TableAlias::not_equal(Self, Self) -> Bool
 pub fn TableAlias::output(Self, &Logger) -> Unit
@@ -1867,12 +1965,13 @@ pub fn TableAlias::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for TableAlias
 pub impl Show for TableAlias
 
+#derive(Eq, @debug.Debug)
 pub(all) enum TableConstraint {
   Unique(Array[OrderByExpr])
   PrimaryKey(Array[OrderByExpr])
   ForeignKey(columns~ : Array[OrderByExpr], foreign_table~ : ObjectName, foreign_columns~ : Array[String])
   Check(Expr)
-} derive(Eq, @debug.Debug)
+}
 pub fn TableConstraint::equal(Self, Self) -> Bool
 pub fn TableConstraint::not_equal(Self, Self) -> Bool
 pub fn TableConstraint::output(Self, &Logger) -> Unit
@@ -1882,10 +1981,11 @@ pub fn TableConstraint::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for TableConstraint
 pub impl Show for TableConstraint
 
+#derive(Eq, @debug.Debug)
 pub(all) enum TableFactor {
   Column(ObjectName, TableAlias?)
   SubQuery(QueryStmt, TableAlias?)
-} derive(Eq, @debug.Debug)
+}
 pub fn TableFactor::equal(Self, Self) -> Bool
 pub fn TableFactor::not_equal(Self, Self) -> Bool
 pub fn TableFactor::output(Self, &Logger) -> Unit
@@ -1895,10 +1995,11 @@ pub fn TableFactor::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for TableFactor
 pub impl Show for TableFactor
 
+#derive(Eq, @debug.Debug)
 pub(all) struct TableRef {
   factor : TableFactor
   joins : Array[Join]
-} derive(Eq, @debug.Debug)
+}
 pub fn TableRef::equal(Self, Self) -> Bool
 pub fn TableRef::not_equal(Self, Self) -> Bool
 pub fn TableRef::output(Self, &Logger) -> Unit
@@ -1908,6 +2009,7 @@ pub fn TableRef::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for TableRef
 pub impl Show for TableRef
 
+#derive(Eq, @debug.Debug)
 pub(all) enum Token {
   Keyword(Keyword)
   Identifier(String)
@@ -1946,7 +2048,7 @@ pub(all) enum Token {
   JsonContainedIn
   Unknown(Char)
   Eof
-} derive(Eq, @debug.Debug)
+}
 pub fn Token::equal(Self, Self) -> Bool
 pub fn Token::not_equal(Self, Self) -> Bool
 pub fn Token::output(Self, &Logger) -> Unit
@@ -1954,10 +2056,11 @@ pub fn Token::to_repr(Self) -> @debug.Repr
 pub fn Token::to_string(Self) -> String
 pub impl Show for Token
 
+#derive(Eq, @debug.Debug)
 pub(all) enum Top {
   Constant(Int32)
   Expr(Expr)
-} derive(Eq, @debug.Debug)
+}
 pub fn Top::equal(Self, Self) -> Bool
 pub fn Top::not_equal(Self, Self) -> Bool
 pub fn Top::output(Self, &Logger) -> Unit
@@ -1967,9 +2070,10 @@ pub fn Top::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for Top
 pub impl Show for Top
 
+#derive(Eq, @debug.Debug)
 pub(all) struct TruncateStmt {
   table_name : ObjectName
-} derive(Eq, @debug.Debug)
+}
 pub fn TruncateStmt::equal(Self, Self) -> Bool
 pub fn TruncateStmt::not_equal(Self, Self) -> Bool
 pub fn TruncateStmt::output(Self, &Logger) -> Unit
@@ -1979,11 +2083,12 @@ pub fn TruncateStmt::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for TruncateStmt
 pub impl Show for TruncateStmt
 
+#derive(Eq, @debug.Debug)
 pub(all) enum UnaryOperator {
   Plus
   Minus
   Not
-} derive(Eq, @debug.Debug)
+}
 pub fn UnaryOperator::equal(Self, Self) -> Bool
 pub fn UnaryOperator::not_equal(Self, Self) -> Bool
 pub fn UnaryOperator::output(Self, &Logger) -> Unit
@@ -1993,11 +2098,12 @@ pub fn UnaryOperator::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for UnaryOperator
 pub impl Show for UnaryOperator
 
+#derive(Eq, @debug.Debug)
 pub(all) struct UpdateStmt {
   table_name : ObjectName
   assignments : Array[Assignment]
   where_clause : Expr?
-} derive(Eq, @debug.Debug)
+}
 pub fn UpdateStmt::equal(Self, Self) -> Bool
 pub fn UpdateStmt::not_equal(Self, Self) -> Bool
 pub fn UpdateStmt::output(Self, &Logger) -> Unit
@@ -2007,9 +2113,10 @@ pub fn UpdateStmt::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for UpdateStmt
 pub impl Show for UpdateStmt
 
+#derive(Eq, @debug.Debug)
 pub(all) struct UseStmt {
   database_name : ObjectName
-} derive(Eq, @debug.Debug)
+}
 pub fn UseStmt::equal(Self, Self) -> Bool
 pub fn UseStmt::not_equal(Self, Self) -> Bool
 pub fn UseStmt::output(Self, &Logger) -> Unit
@@ -2019,9 +2126,10 @@ pub fn UseStmt::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for UseStmt
 pub impl Show for UseStmt
 
+#derive(Eq, @debug.Debug)
 pub(all) struct ViewColumnDef {
   name : String
-} derive(Eq, @debug.Debug)
+}
 pub fn ViewColumnDef::equal(Self, Self) -> Bool
 pub fn ViewColumnDef::not_equal(Self, Self) -> Bool
 pub fn ViewColumnDef::output(Self, &Logger) -> Unit
@@ -2031,13 +2139,14 @@ pub fn ViewColumnDef::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for ViewColumnDef
 pub impl Show for ViewColumnDef
 
+#derive(Eq, @debug.Debug)
 pub(all) enum WindowFrameBound {
   UnboundedPreceding
   UnboundedFollowing
   CurrentRow
   Preceding(Expr)
   Following(Expr)
-} derive(Eq, @debug.Debug)
+}
 pub fn WindowFrameBound::equal(Self, Self) -> Bool
 pub fn WindowFrameBound::not_equal(Self, Self) -> Bool
 pub fn WindowFrameBound::output(Self, &Logger) -> Unit
@@ -2047,11 +2156,12 @@ pub fn WindowFrameBound::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for WindowFrameBound
 pub impl Show for WindowFrameBound
 
+#derive(Eq, @debug.Debug)
 pub(all) struct WindowFrameClause {
   frame_units : WindowFrameUnits
   frame_start : WindowFrameBound
   frame_end : WindowFrameBound?
-} derive(Eq, @debug.Debug)
+}
 pub fn WindowFrameClause::equal(Self, Self) -> Bool
 pub fn WindowFrameClause::not_equal(Self, Self) -> Bool
 pub fn WindowFrameClause::output(Self, &Logger) -> Unit
@@ -2061,10 +2171,11 @@ pub fn WindowFrameClause::to_string(Self) -> String
 pub impl @prettyprinter.Pretty for WindowFrameClause
 pub impl Show for WindowFrameClause
 
+#derive(Eq, @debug.Debug)
 pub(all) enum WindowFrameUnits {
   Rows
   Range
-} derive(Eq, @debug.Debug)
+}
 pub fn WindowFrameUnits::equal(Self, Self) -> Bool
 pub fn WindowFrameUnits::not_equal(Self, Self) -> Bool
 pub fn WindowFrameUnits::output(Self, &Logger) -> Unit
@@ -2072,11 +2183,12 @@ pub fn WindowFrameUnits::to_repr(Self) -> @debug.Repr
 pub fn WindowFrameUnits::to_string(Self) -> String
 pub impl Show for WindowFrameUnits
 
+#derive(Eq, @debug.Debug)
 pub(all) struct WindowSpec {
   partition_by : Array[Expr]
   order_by : Array[OrderByExpr]
   frame_clause : WindowFrameClause?
-} derive(Eq, @debug.Debug)
+}
 pub fn WindowSpec::equal(Self, Self) -> Bool
 pub fn WindowSpec::not_equal(Self, Self) -> Bool
 pub fn WindowSpec::output(Self, &Logger) -> Unit

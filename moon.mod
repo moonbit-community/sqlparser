@@ -3,8 +3,8 @@ name = "moonbit-community/sqlparser"
 version = "0.5.2"
 
 import {
-  "moonbitlang/x@0.5.7",
-  "moonbit-community/prettyprinter@0.4.11",
+  "moonbitlang/x@0.5.9",
+  "moonbit-community/prettyprinter@0.4.12",
 }
 
 readme = "README.md"

@@ -1,8 +1,9 @@
 ///|
+#derive(Debug)
 pub suberror SqlParserError {
   LexerError(LexerError)
   ParserError(ParserError)
-} derive(Debug)
+}
 
 ///|
 pub fn parse_sql(

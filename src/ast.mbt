@@ -9,10 +9,11 @@ pub fn[T : Show] structural_print(obj : T) -> String {
 }
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct Statements {
   /// The list of SQL statements parsed from the input.
   stmts : Array[Statement]
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl @pp.Pretty for Statements with fn pretty(self) {
@@ -26,6 +27,7 @@ pub fn Statements::get(self : Self, index : Int32) -> Statement {
 }
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum Statement {
   Query(QueryStmt)
   CreateTable(CreateTableStmt)
@@ -68,7 +70,7 @@ pub(all) enum Statement {
   // DCL (Data Control Language) statements
   Grant(GrantStmt)
   Revoke(RevokeStmt)
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl @pp.Pretty for Statement with fn pretty(self) {
@@ -124,6 +126,7 @@ pub impl @pp.Pretty for Statement with fn pretty(self) {
 }
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct QueryStmt {
   // WITH <cte1> AS (...), <cte2> AS (...)
   with_clause : Array[Cte]?
@@ -135,7 +138,7 @@ pub(all) struct QueryStmt {
   limit : Expr?
   // OFFSET <expr>
   offset : Expr?
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl @pp.Pretty for QueryStmt with fn pretty(self) {
@@ -170,6 +173,7 @@ pub impl @pp.Pretty for QueryStmt with fn pretty(self) {
 }
 
 ///|
+#derive(Eq, Debug)
 enum SetExpr {
   // Restricted
   Select(SelectStmt)
@@ -177,7 +181,7 @@ enum SetExpr {
   Query(QueryStmt)
   // UNION, INTERSECT, EXCEPT
   SetOperation(SetOperator, SetExpr, SetExpr)
-} derive(Eq, Debug)
+}
 
 ///|
 impl @pp.Pretty for SetExpr with fn pretty(self) {
@@ -195,6 +199,7 @@ impl @pp.Pretty for SetExpr with fn pretty(self) {
 }
 
 ///|
+#derive(Eq, Debug)
 struct SelectStmt {
   // SELECT <projections>
   projections : Array[Projection]
@@ -210,7 +215,7 @@ struct SelectStmt {
   group_by : Array[Expr]
   // HAVING <expr>
   having : Expr?
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl @pp.Pretty for SelectStmt with fn pretty(self) {
@@ -259,11 +264,12 @@ pub impl @pp.Pretty for SelectStmt with fn pretty(self) {
 }
 
 ///|
+#derive(Eq, Debug)
 enum SetOperator {
   Union
   Intersect
   Except
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl @pp.Pretty for SetOperator with fn pretty(self) {
@@ -275,11 +281,12 @@ pub impl @pp.Pretty for SetOperator with fn pretty(self) {
 }
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum Projection {
   Wildcard
   UnamedExpr(Expr)
   AliasedExpr(Expr, String)
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl @pp.Pretty for Projection with fn pretty(self) {
@@ -292,6 +299,7 @@ pub impl @pp.Pretty for Projection with fn pretty(self) {
 }
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum Expr {
   // <identifier>
   Identifier(String)
@@ -345,7 +353,7 @@ pub(all) enum Expr {
   CompoundFieldAccess(Expr, Array[AccessExpr])
   // Window function: func() OVER (PARTITION BY ... ORDER BY ... ROWS/RANGE ...)
   WindowFunction(String, DuplicateTreatment?, Array[Expr], WindowSpec)
-} derive(Eq, Debug)
+}
 
 ///|
 fn wrap_parens(expr : Expr, current_op : BinaryOperator) -> @pp.Document {
@@ -459,13 +467,14 @@ pub impl @pp.Pretty for Expr with fn pretty(self) {
 }
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum Literal {
   Integer(Int32)
   Double(Double) // TODO: float32
   String(String)
   Boolean(Bool)
   Null
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl @pp.Pretty for Literal with fn pretty(self) {
@@ -480,10 +489,11 @@ pub impl @pp.Pretty for Literal with fn pretty(self) {
 
 ///|
 /// PostgreSQL array expression
+#derive(Eq, Debug)
 pub(all) struct ArrayExpr {
   elem : Array[Expr] // The list of expressions between brackets
   named : Bool // true for ARRAY[..], false for [..]
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl @pp.Pretty for ArrayExpr with fn pretty(self) {
@@ -495,10 +505,11 @@ pub impl @pp.Pretty for ArrayExpr with fn pretty(self) {
 
 ///|
 /// Access expression for array indexing, slicing, and field access
+#derive(Eq, Debug)
 pub(all) enum AccessExpr {
   Dot(Expr) // Field access: obj.field
   Subscript(Subscript) // Array/map subscript: arr[index] or arr[start:end]
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl @pp.Pretty for AccessExpr with fn pretty(self) {
@@ -510,10 +521,11 @@ pub impl @pp.Pretty for AccessExpr with fn pretty(self) {
 
 ///|
 /// Subscript expression for array indexing and slicing
+#derive(Eq, Debug)
 pub(all) enum Subscript {
   Index(Expr) // Simple index: arr[1]
   Slice(Expr?, Expr?, Expr?) // Array slice: arr[1:3] (lower, upper, stride)
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl @pp.Pretty for Subscript with fn pretty(self) {
@@ -540,11 +552,12 @@ pub impl @pp.Pretty for Subscript with fn pretty(self) {
 
 ///|
 /// Common Table Expression (CTE) for WITH clauses
+#derive(Eq, Debug)
 pub(all) struct Cte {
   name : String // CTE name
   query : QueryStmt // CTE query body
   columns : Array[String]? // Optional column list: WITH cte(col1, col2) AS (...)
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl @pp.Pretty for Cte with fn pretty(self) {
@@ -563,6 +576,7 @@ pub impl @pp.Pretty for Cte with fn pretty(self) {
 }
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum BinaryOperator {
   Eq
   Neq
@@ -586,7 +600,7 @@ pub(all) enum BinaryOperator {
   JsonExtractPathText // #>>
   JsonContains // @>
   JsonContainedIn // <@
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl @pp.Pretty for BinaryOperator with fn pretty(self) {
@@ -617,11 +631,12 @@ pub impl @pp.Pretty for BinaryOperator with fn pretty(self) {
 }
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum UnaryOperator {
   Plus
   Minus
   Not
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl @pp.Pretty for UnaryOperator with fn pretty(self) {
@@ -633,6 +648,7 @@ pub impl @pp.Pretty for UnaryOperator with fn pretty(self) {
 }
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct OrderByExpr {
   // ORDER BY <expr>
   expr : Expr
@@ -640,7 +656,7 @@ pub(all) struct OrderByExpr {
   asc : Bool?
   // NULLS FIRST | NULLS LAST
   nulls_first : Bool?
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl @pp.Pretty for OrderByExpr with fn pretty(self) {
@@ -658,10 +674,11 @@ pub impl @pp.Pretty for OrderByExpr with fn pretty(self) {
 }
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct TableRef {
   factor : TableFactor
   joins : Array[Join]
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl @pp.Pretty for TableRef with fn pretty(self) {
@@ -670,12 +687,13 @@ pub impl @pp.Pretty for TableRef with fn pretty(self) {
 }
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum TableFactor {
   // <col_name> [AS <alias>]
   Column(ObjectName, TableAlias?)
   // FROM (SELECT ...) [AS <alias>]
   SubQuery(QueryStmt, TableAlias?)
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl @pp.Pretty for TableFactor with fn pretty(self) {
@@ -696,12 +714,13 @@ pub impl @pp.Pretty for TableFactor with fn pretty(self) {
 }
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct TableAlias {
   /// AS <alias>
   name : String
   /// AS <alias> (<col_name>, ...)
   columns : Array[String]
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl @pp.Pretty for TableAlias with fn pretty(self) {
@@ -716,12 +735,13 @@ pub impl @pp.Pretty for TableAlias with fn pretty(self) {
 }
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct Join {
   // JOIN <table_ref> ON <expr>
   table_ref : TableRef
   // LEFT JOIN | RIGHT JOIN | FULL | INNER | CROSS
   join_operator : JoinOperator
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl @pp.Pretty for Join with fn pretty(self) {
@@ -743,6 +763,7 @@ pub impl @pp.Pretty for Join with fn pretty(self) {
 }
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum JoinOperator {
   Join(JoinConstraint)
   Left(JoinConstraint)
@@ -753,7 +774,7 @@ pub(all) enum JoinOperator {
   FullOuter(JoinConstraint)
   Inner(JoinConstraint)
   Cross
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl @pp.Pretty for JoinOperator with fn pretty(self) {
@@ -771,13 +792,14 @@ pub impl @pp.Pretty for JoinOperator with fn pretty(self) {
 }
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum JoinConstraint {
   // ON <expr>
   On(Expr)
   // USING (<col_name>, ...)
   Using(Array[String])
   Non
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl @pp.Pretty for JoinConstraint with fn pretty(self) {
@@ -795,12 +817,13 @@ pub impl @pp.Pretty for JoinConstraint with fn pretty(self) {
 }
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum IntervalQualifier {
   // YEAR, MONTH, DAY, HOUR, MINUTE, SECOND
   Single(PrimaryDatetimeField)
   // <from> TO <to>
   Range(PrimaryDatetimeField, PrimaryDatetimeField)
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl @pp.Pretty for IntervalQualifier with fn pretty(self) {
@@ -811,12 +834,13 @@ pub impl @pp.Pretty for IntervalQualifier with fn pretty(self) {
 }
 
 ///|
+#derive(Eq, Debug)
 struct PrimaryDatetimeField {
   // YEAR, MONTH, DAY, HOUR, MINUTE, SECOND
   field : DatetimeUnit
   // (3)
   precision : Int32?
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl @pp.Pretty for PrimaryDatetimeField with fn pretty(self) {
@@ -831,6 +855,7 @@ pub impl @pp.Pretty for PrimaryDatetimeField with fn pretty(self) {
 }
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum DatetimeUnit {
   Year
   Month
@@ -838,7 +863,7 @@ pub(all) enum DatetimeUnit {
   Hour
   Minute
   Second
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl @pp.Pretty for DatetimeUnit with fn pretty(self) {
@@ -854,6 +879,7 @@ pub impl @pp.Pretty for DatetimeUnit with fn pretty(self) {
 
 ///|
 /// CASE [operand] WHEN <expr> THEN <expr> [...] [ELSE <expr>] END
+#derive(Eq, Debug)
 pub(all) struct CaseExpr {
   // CASE [operand]
   operand : Expr?
@@ -861,7 +887,7 @@ pub(all) struct CaseExpr {
   when_then_clauses : Array[(Expr, Expr)]
   // ELSE <expr>
   else_expr : Expr?
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl @pp.Pretty for CaseExpr with fn pretty(self) {
@@ -894,6 +920,7 @@ pub impl @pp.Pretty for CaseExpr with fn pretty(self) {
 
 ///|
 /// Window function specification: OVER ([PARTITION BY ...] [ORDER BY ...] [frame_clause])
+#derive(Eq, Debug)
 pub(all) struct WindowSpec {
   // PARTITION BY <expr>, ...
   partition_by : Array[Expr]
@@ -901,34 +928,37 @@ pub(all) struct WindowSpec {
   order_by : Array[OrderByExpr]
   // frame clause: ROWS/RANGE BETWEEN ... AND ... or ROWS/RANGE ...
   frame_clause : WindowFrameClause?
-} derive(Eq, Debug)
+}
 
 ///|
 /// Window frame clause
+#derive(Eq, Debug)
 pub(all) struct WindowFrameClause {
   // ROWS or RANGE
   frame_units : WindowFrameUnits
   // Frame bounds
   frame_start : WindowFrameBound
   frame_end : WindowFrameBound?
-} derive(Eq, Debug)
+}
 
 ///|
 /// Window frame units
+#derive(Eq, Debug)
 pub(all) enum WindowFrameUnits {
   Rows
   Range
-} derive(Eq, Debug)
+}
 
 ///|
 /// Window frame bound
+#derive(Eq, Debug)
 pub(all) enum WindowFrameBound {
   UnboundedPreceding
   UnboundedFollowing
   CurrentRow
   Preceding(Expr)
   Following(Expr)
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl @pp.Pretty for WindowSpec with fn pretty(self) {
@@ -987,6 +1017,7 @@ pub impl @pp.Pretty for WindowFrameBound with fn pretty(self) {
 }
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct CreateTableStmt {
   // CREATE TABLE <table_name>
   name : String
@@ -994,15 +1025,16 @@ pub(all) struct CreateTableStmt {
   if_not_exists : Bool
   // Table definition - either column definitions or AS SELECT query
   definition : CreateTableDefinition
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum CreateTableDefinition {
   /// (col_name col_type, ...)
   Columns(Array[ColumnDef], Array[TableConstraint])
   /// AS SELECT ...
   AsQuery(QueryStmt)
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl @pp.Pretty for CreateTableStmt with fn pretty(self) {
@@ -1039,11 +1071,12 @@ pub impl @pp.Pretty for CreateTableDefinition with fn pretty(self) {
 }
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct ColumnDef {
   name : String
   data_type : DataType
   options : Array[ColumnDefOption]
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl @pp.Pretty for ColumnDef with fn pretty(self) {
@@ -1054,6 +1087,7 @@ pub impl @pp.Pretty for ColumnDef with fn pretty(self) {
 }
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum DataType {
   Integer
   Smallint
@@ -1068,7 +1102,7 @@ pub(all) enum DataType {
   Timestamp
   Blob
   // Interval
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl @pp.Pretty for DataType with fn pretty(self) {
@@ -1090,12 +1124,13 @@ pub impl @pp.Pretty for DataType with fn pretty(self) {
 }
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum ColumnDefOption {
   NotNull
   Unique
   Default(Expr)
   PrimaryKey
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl @pp.Pretty for ColumnDefOption with fn pretty(self) {
@@ -1108,6 +1143,7 @@ pub impl @pp.Pretty for ColumnDefOption with fn pretty(self) {
 }
 
 ///|
+#derive(Eq, Debug)
 struct CreateViewStmt {
   // CREATE VIEW <view_name>
   name : String
@@ -1115,7 +1151,7 @@ struct CreateViewStmt {
   columns : Array[ViewColumnDef]
   // AS <select_stmt>
   query : QueryStmt
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl @pp.Pretty for CreateViewStmt with fn pretty(self) {
@@ -1135,12 +1171,14 @@ pub impl @pp.Pretty for CreateViewStmt with fn pretty(self) {
 }
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct ViewColumnDef {
   name : String
-} derive(Eq, Debug)
+}
 
 ///|
 /// CREATE INDEX statement
+#derive(Eq, Debug)
 pub(all) struct CreateIndexStmt {
   // CREATE [UNIQUE] INDEX [CONCURRENTLY] [IF NOT EXISTS] <index_name>
   unique : Bool
@@ -1155,10 +1193,11 @@ pub(all) struct CreateIndexStmt {
   columns : Array[IndexColumn]
   // [WHERE <predicate>] - partial index
   where_clause : Expr?
-} derive(Eq, Debug)
+}
 
 ///|
 /// Index creation method
+#derive(Eq, Debug)
 pub(all) enum IndexMethod {
   Btree
   Hash
@@ -1166,15 +1205,16 @@ pub(all) enum IndexMethod {
   Gist
   Spgist
   Brin
-} derive(Eq, Debug)
+}
 
 ///|
 /// Index column specification
+#derive(Eq, Debug)
 pub(all) struct IndexColumn {
   name : Expr // Can be column name or expression
   asc : Bool? // None = default, Some(true) = ASC, Some(false) = DESC
   nulls_first : Bool? // None = default, Some(true) = NULLS FIRST, Some(false) = NULLS LAST
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl @pp.Pretty for CreateIndexStmt with fn pretty(self) {
@@ -1234,6 +1274,7 @@ pub impl @pp.Pretty for ViewColumnDef with fn pretty(self) {
 
 ///|
 /// CREATE DATABASE statement
+#derive(Eq, Debug)
 pub(all) struct CreateDatabaseStmt {
   /// CREATE DATABASE <database_name>
   name : String
@@ -1243,7 +1284,7 @@ pub(all) struct CreateDatabaseStmt {
   character_set : String?
   /// Optional collation specification  
   collate : String?
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl @pp.Pretty for CreateDatabaseStmt with fn pretty(self) {
@@ -1262,6 +1303,7 @@ pub impl @pp.Pretty for CreateDatabaseStmt with fn pretty(self) {
 
 ///|
 /// CREATE SCHEMA statement (synonym for CREATE DATABASE in many dialects)
+#derive(Eq, Debug)
 pub(all) struct CreateSchemaStmt {
   /// CREATE SCHEMA <schema_name>
   name : String
@@ -1269,7 +1311,7 @@ pub(all) struct CreateSchemaStmt {
   if_not_exists : Bool
   /// Optional AUTHORIZATION user
   authorization : String?
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl @pp.Pretty for CreateSchemaStmt with fn pretty(self) {
@@ -1284,6 +1326,7 @@ pub impl @pp.Pretty for CreateSchemaStmt with fn pretty(self) {
 
 ///|
 /// CREATE FUNCTION statement
+#derive(Eq, Debug)
 pub(all) struct CreateFunctionStmt {
   /// CREATE FUNCTION <function_name>
   name : String
@@ -1299,10 +1342,11 @@ pub(all) struct CreateFunctionStmt {
   deterministic : Bool
   /// IF NOT EXISTS flag
   if_not_exists : Bool
-} derive(Eq, Debug)
+}
 
 ///|
 /// Function parameter definition
+#derive(Eq, Debug)
 pub(all) struct FunctionParameter {
   /// Parameter name
   name : String
@@ -1310,18 +1354,20 @@ pub(all) struct FunctionParameter {
   param_type : DataType
   /// IN/OUT/INOUT mode (default IN)
   mode : ParameterMode?
-} derive(Eq, Debug)
+}
 
 ///|
 /// Parameter mode for functions/procedures
+#derive(Eq, Debug)
 pub(all) enum ParameterMode {
   In
   Out
   InOut
-} derive(Eq, Debug)
+}
 
 ///|
 /// CREATE PROCEDURE statement
+#derive(Eq, Debug)
 pub(all) struct CreateProcedureStmt {
   /// CREATE PROCEDURE <procedure_name>
   name : String
@@ -1333,7 +1379,7 @@ pub(all) struct CreateProcedureStmt {
   body : String?
   /// IF NOT EXISTS flag
   if_not_exists : Bool
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl @pp.Pretty for CreateFunctionStmt with fn pretty(self) {
@@ -1376,6 +1422,7 @@ pub impl @pp.Pretty for CreateProcedureStmt with fn pretty(self) {
 
 ///|
 /// CREATE SEQUENCE statement
+#derive(Eq, Debug)
 pub(all) struct CreateSequenceStmt {
   /// CREATE SEQUENCE <sequence_name>
   name : String
@@ -1397,25 +1444,27 @@ pub(all) struct CreateSequenceStmt {
   cycle : Bool?
   /// OWNED BY table.column or OWNED BY NONE
   owned_by : SequenceOwnedBy?
-} derive(Eq, Debug)
+}
 
 ///|
 /// Sequence limit specification
+#derive(Eq, Debug)
 pub(all) enum SequenceLimit {
   /// MINVALUE/MAXVALUE value
   Value(Int32)
   /// NO MINVALUE/NO MAXVALUE
   NoLimit
-} derive(Eq, Debug)
+}
 
 ///|
 /// OWNED BY specification for sequences  
+#derive(Eq, Debug)
 pub(all) enum SequenceOwnedBy {
   /// OWNED BY table.column
   Column(ObjectName, String)
   /// OWNED BY NONE
   ByNone
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl @pp.Pretty for CreateSequenceStmt with fn pretty(self) {
@@ -1498,10 +1547,11 @@ pub impl @pp.Pretty for ParameterMode with fn pretty(self) {
 }
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct DropViewStmt {
   // DROP VIEW <view_name>
   name : String
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl @pp.Pretty for DropViewStmt with fn pretty(self) {
@@ -1509,12 +1559,13 @@ pub impl @pp.Pretty for DropViewStmt with fn pretty(self) {
 }
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum DuplicateTreatment {
   // DISTINCT
   Distinct
   // ALL
   All
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl @pp.Pretty for DuplicateTreatment with fn pretty(self) {
@@ -1525,16 +1576,17 @@ pub impl @pp.Pretty for DuplicateTreatment with fn pretty(self) {
 }
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum TableConstraint {
   Unique(Array[OrderByExpr])
   PrimaryKey(Array[OrderByExpr])
   ForeignKey(
     columns~ : Array[OrderByExpr],
     foreign_table~ : ObjectName,
-    foreign_columns~ : Array[String]
+    foreign_columns~ : Array[String],
   )
   Check(Expr)
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl @pp.Pretty for TableConstraint with fn pretty(self) {
@@ -1561,10 +1613,11 @@ pub impl @pp.Pretty for TableConstraint with fn pretty(self) {
 }
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct ObjectName {
   // <identifier>.<identifier>.<identifier>
   parts : Array[String]
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl @pp.Pretty for ObjectName with fn pretty(self) {
@@ -1582,10 +1635,11 @@ pub impl @pp.Pretty for ObjectName with fn pretty(self) {
 }
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum Top {
   Constant(Int32)
   Expr(Expr)
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl @pp.Pretty for Top with fn pretty(self) {
@@ -1596,6 +1650,7 @@ pub impl @pp.Pretty for Top with fn pretty(self) {
 }
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct InsertStmt {
   // INSERT INTO <table_name>
   table_name : ObjectName
@@ -1607,7 +1662,7 @@ pub(all) struct InsertStmt {
   or : SqliteOnConflict?
   // MySQL ON DUPLICATE KEY UPDATE or PostgreSQL ON CONFLICT
   on : OnInsert?
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl @pp.Pretty for InsertStmt with fn pretty(self) {
@@ -1634,12 +1689,13 @@ pub impl @pp.Pretty for InsertStmt with fn pretty(self) {
 }
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum InsertSource {
   // VALUES (<expr>, ...), (<expr>, ...), ...
   Values(Array[Array[Expr]])
   // SELECT ...
   Query(QueryStmt)
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl @pp.Pretty for InsertSource with fn pretty(self) {
@@ -1657,12 +1713,13 @@ pub impl @pp.Pretty for InsertSource with fn pretty(self) {
 }
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct DeleteStmt {
   /// DELETE FROM <table_name>
   table_name : ObjectName
   /// Optional WHERE clause
   where_clause : Expr?
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl @pp.Pretty for DeleteStmt with fn pretty(self) {
@@ -1675,6 +1732,7 @@ pub impl @pp.Pretty for DeleteStmt with fn pretty(self) {
 }
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct UpdateStmt {
   // UPDATE <table_name>
   table_name : ObjectName
@@ -1682,15 +1740,16 @@ pub(all) struct UpdateStmt {
   assignments : Array[Assignment]
   // Optional WHERE clause
   where_clause : Expr?
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct Assignment {
   // Column name
   column : String
   // Value expression
   value : Expr
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl @pp.Pretty for UpdateStmt with fn pretty(self) {
@@ -1712,6 +1771,7 @@ pub impl @pp.Pretty for Assignment with fn pretty(self) {
 
 ///|
 /// MERGE statement for conditional INSERT/UPDATE/DELETE operations
+#derive(Eq, Debug)
 pub(all) struct MergeStmt {
   /// Target table: MERGE INTO target_table
   target_table : ObjectName
@@ -1725,19 +1785,21 @@ pub(all) struct MergeStmt {
   join_condition : Expr
   /// WHEN clauses defining actions
   when_clauses : Array[MergeWhenClause]
-} derive(Eq, Debug)
+}
 
 ///|
 /// Source for MERGE statement
+#derive(Eq, Debug)
 pub(all) enum MergeSource {
   /// Table source: USING table_name
   Table(ObjectName)
   /// Subquery source: USING (SELECT ...)
   Query(QueryStmt)
-} derive(Eq, Debug)
+}
 
 ///|
 /// WHEN clause in MERGE statement
+#derive(Eq, Debug)
 pub(all) struct MergeWhenClause {
   /// WHEN MATCHED / WHEN NOT MATCHED
   match_type : MergeMatchType
@@ -1745,19 +1807,21 @@ pub(all) struct MergeWhenClause {
   condition : Expr?
   /// Action to perform: INSERT / UPDATE / DELETE
   action : MergeAction
-} derive(Eq, Debug)
+}
 
 ///|
 /// Match type for WHEN clause
+#derive(Eq, Debug)
 pub(all) enum MergeMatchType {
   /// WHEN MATCHED
   Matched
   /// WHEN NOT MATCHED
   NotMatched
-} derive(Eq, Debug)
+}
 
 ///|
 /// Actions that can be performed in MERGE
+#derive(Eq, Debug)
 pub(all) enum MergeAction {
   /// INSERT (columns) VALUES (values)
   Insert(Array[String], Array[Expr]) // columns, values
@@ -1765,7 +1829,7 @@ pub(all) enum MergeAction {
   Update(Array[Assignment])
   /// DELETE (no parameters needed)
   Delete
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl @pp.Pretty for MergeStmt with fn pretty(self) {
@@ -1846,10 +1910,11 @@ pub impl @pp.Pretty for MergeAction with fn pretty(self) {
 }
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct TruncateStmt {
   // TRUNCATE <table_name>
   table_name : ObjectName
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl @pp.Pretty for TruncateStmt with fn pretty(self) {
@@ -1857,12 +1922,13 @@ pub impl @pp.Pretty for TruncateStmt with fn pretty(self) {
 }
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct DropTableStmt {
   /// DROP TABLE <table_name>
   table_name : ObjectName
   /// IF EXISTS flag
   if_exists : Bool
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl @pp.Pretty for DropTableStmt with fn pretty(self) {
@@ -1872,6 +1938,7 @@ pub impl @pp.Pretty for DropTableStmt with fn pretty(self) {
 }
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct DropIndexStmt {
   /// DROP INDEX <index_name>
   name : String
@@ -1881,7 +1948,7 @@ pub(all) struct DropIndexStmt {
   concurrently : Bool
   /// ON table_name (some dialects require table name)
   table_name : ObjectName?
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl @pp.Pretty for DropIndexStmt with fn pretty(self) {
@@ -1896,6 +1963,7 @@ pub impl @pp.Pretty for DropIndexStmt with fn pretty(self) {
 }
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct AlterTableStmt {
   // ALTER TABLE <table_name>
   table_name : ObjectName
@@ -1903,13 +1971,14 @@ pub(all) struct AlterTableStmt {
   if_exists : Bool
   // Table alteration operation
   operation : AlterTableOperation
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum AlterTableOperation {
   // DROP COLUMN [IF EXISTS] <column_name>
   DropColumn(String, Bool) // column_name, if_exists
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl @pp.Pretty for AlterTableStmt with fn pretty(self) {
@@ -1932,6 +2001,7 @@ pub impl @pp.Pretty for AlterTableOperation with fn pretty(self) {
 
 ///|
 /// ALTER INDEX statement
+#derive(Eq, Debug)
 pub(all) struct AlterIndexStmt {
   // ALTER INDEX <index_name>
   name : String
@@ -1939,10 +2009,11 @@ pub(all) struct AlterIndexStmt {
   if_exists : Bool
   // Index alteration operation
   operation : AlterIndexOperation
-} derive(Eq, Debug)
+}
 
 ///|
 /// ALTER INDEX operations
+#derive(Eq, Debug)
 pub(all) enum AlterIndexOperation {
   /// RENAME TO new_name
   RenameTo(String)
@@ -1952,14 +2023,15 @@ pub(all) enum AlterIndexOperation {
   Reset(Array[String])
   /// SET (param1 = value1, param2 = value2, ...)
   Set(Array[IndexParameter])
-} derive(Eq, Debug)
+}
 
 ///|
 /// Index parameter for SET operations
+#derive(Eq, Debug)
 pub(all) struct IndexParameter {
   name : String
   value : String
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl @pp.Pretty for AlterIndexStmt with fn pretty(self) {
@@ -1994,6 +2066,7 @@ pub impl @pp.Pretty for IndexParameter with fn pretty(self) {
 
 ///|
 /// MySQL SHOW statement
+#derive(Eq, Debug)
 pub(all) struct ShowStmt {
   // The type of SHOW statement
   show_type : ShowType
@@ -2005,9 +2078,10 @@ pub(all) struct ShowStmt {
   extended : Bool // SHOW EXTENDED ...
   full : Bool // SHOW FULL ...
   global_scope : Bool // GLOBAL/SESSION for STATUS/VARIABLES
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum ShowType {
   Tables
   Columns
@@ -2024,13 +2098,14 @@ pub(all) enum ShowType {
   CreateProcedure
   CreateEvent
   CreateTrigger
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum ShowFilter {
   Like(String)
   Where(Expr)
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl @pp.Pretty for ShowStmt with fn pretty(self) {
@@ -2089,28 +2164,31 @@ pub impl @pp.Pretty for ShowFilter with fn pretty(self) {
 }
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct SetStmt {
   // Variable scope (GLOBAL, SESSION, or LOCAL/user variables)
   scope : SetScope
   // Variable assignments
   assignments : Array[SetAssignment]
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum SetScope {
   Global // SET GLOBAL var = value
   Session // SET SESSION var = value  
   UserVar // SET @var = value
   Local // Default scope (session for system vars)
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct SetAssignment {
   // Variable name
   variable : String
   // Assigned value
   value : Expr
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl @pp.Pretty for SetStmt with fn pretty(self) {
@@ -2136,10 +2214,11 @@ pub impl @pp.Pretty for SetAssignment with fn pretty(self) {
 
 ///|
 /// USE database statement for database switching
+#derive(Eq, Debug)
 pub(all) struct UseStmt {
   /// Database name to switch to
   database_name : ObjectName
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl @pp.Pretty for UseStmt with fn pretty(self) {
@@ -2148,6 +2227,7 @@ pub impl @pp.Pretty for UseStmt with fn pretty(self) {
 
 ///|
 /// COPY statement for bulk data import/export operations
+#derive(Eq, Debug)
 pub(all) struct CopyStmt {
   /// Source or target specification
   source : CopySource
@@ -2157,28 +2237,31 @@ pub(all) struct CopyStmt {
   target : CopyTarget
   /// Format options (CSV, TEXT, BINARY, etc.)
   format_options : Array[CopyOption]
-} derive(Eq, Debug)
+}
 
 ///|
 /// Source specification for COPY statement
+#derive(Eq, Debug)
 pub(all) enum CopySource {
   /// Copy from a table: COPY table_name
   Table(ObjectName, Array[String]?) // table_name, optional column_list
   /// Copy from a query: COPY (SELECT ...)
   Query(QueryStmt)
-} derive(Eq, Debug)
+}
 
 ///|
 /// Direction of COPY operation
+#derive(Eq, Debug)
 pub(all) enum CopyDirection {
   /// COPY ... TO target
   To
   /// COPY ... FROM target  
   From
-} derive(Eq, Debug)
+}
 
 ///|
 /// Target specification for COPY statement
+#derive(Eq, Debug)
 pub(all) enum CopyTarget {
   /// File path: COPY ... TO/FROM 'filename'
   File(String)
@@ -2188,10 +2271,11 @@ pub(all) enum CopyTarget {
   Stdout
   /// Program: COPY ... TO/FROM PROGRAM 'command'
   Program(String)
-} derive(Eq, Debug)
+}
 
 ///|
 /// COPY statement options
+#derive(Eq, Debug)
 pub(all) enum CopyOption {
   /// FORMAT format_name (CSV, TEXT, BINARY)
   Format(CopyFormat)
@@ -2213,24 +2297,26 @@ pub(all) enum CopyOption {
   ForceNull(Array[String])
   /// ENCODING 'encoding_name'
   Encoding(String)
-} derive(Eq, Debug)
+}
 
 ///|
 /// COPY format specification
+#derive(Eq, Debug)
 pub(all) enum CopyFormat {
   Csv
   Text
   Binary
-} derive(Eq, Debug)
+}
 
 ///|
 /// FORCE_QUOTE specification
+#derive(Eq, Debug)
 pub(all) enum CopyForceQuote {
   /// FORCE_QUOTE *
   All
   /// FORCE_QUOTE (column_list)
   Columns(Array[String])
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl @pp.Pretty for CopyStmt with fn pretty(self) {
@@ -2333,12 +2419,13 @@ pub impl @pp.Pretty for CopyForceQuote with fn pretty(self) {
 
 ///|
 /// MySQL ON DUPLICATE KEY UPDATE or PostgreSQL ON CONFLICT
+#derive(Eq, Debug)
 pub(all) enum OnInsert {
   /// ON DUPLICATE KEY UPDATE (MySQL when the key already exists, then execute an update instead)
   DuplicateKeyUpdate(Array[Assignment])
   /// ON CONFLICT clause (PostgreSQL and SQLite extension)
   OnConflict(OnConflictClause)
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl @pp.Pretty for OnInsert with fn pretty(self) {
@@ -2354,15 +2441,17 @@ pub impl @pp.Pretty for OnInsert with fn pretty(self) {
 ///|
 /// PostgreSQL ON CONFLICT clause for advanced conflict resolution
 /// Syntax: ON CONFLICT [ conflict_target ] conflict_action
+#derive(Eq, Debug)
 pub(all) struct OnConflictClause {
   /// Optional conflict target (column names, index expression, or constraint name)
   conflict_target : ConflictTarget?
   /// Action to take when conflict occurs
   conflict_action : ConflictAction
-} derive(Eq, Debug)
+}
 
 ///|
 /// Conflict target specification
+#derive(Eq, Debug)
 pub(all) enum ConflictTarget {
   /// ON CONFLICT (column1, column2, ...)
   Columns(Array[String])
@@ -2370,16 +2459,17 @@ pub(all) enum ConflictTarget {
   OnConstraint(String)
   /// ON CONFLICT (expression) WHERE condition
   OnExpression(Expr, Expr?) // expression, optional WHERE condition
-} derive(Eq, Debug)
+}
 
 ///|
 /// Action to take when conflict occurs
+#derive(Eq, Debug)
 pub(all) enum ConflictAction {
   /// DO NOTHING
   DoNothing
   /// DO UPDATE SET assignments [WHERE condition]
   DoUpdate(Array[Assignment], Expr?) // assignments, optional WHERE condition
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl @pp.Pretty for OnConflictClause with fn pretty(self) {
@@ -2423,13 +2513,14 @@ pub impl @pp.Pretty for ConflictAction with fn pretty(self) {
 ///|
 /// SQLite-style conflict resolution for INSERT statements
 /// See: https://sqlite.org/lang_conflict.html
+#derive(Eq, Debug)
 pub(all) enum SqliteOnConflict {
   Rollback
   Abort
   Fail
   Ignore
   Replace
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl @pp.Pretty for SqliteOnConflict with fn pretty(self) {
@@ -2445,11 +2536,12 @@ pub impl @pp.Pretty for SqliteOnConflict with fn pretty(self) {
 ///|
 // TCL (Transaction Control Language) statement structures
 
+#derive(Eq, Debug)
 pub(all) struct BeginStmt {
   // BEGIN [WORK] [TRANSACTION] or START TRANSACTION
   work : Bool // whether WORK keyword was used
   transaction : Bool // whether TRANSACTION keyword was used
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl @pp.Pretty for BeginStmt with fn pretty(self) {
@@ -2459,11 +2551,12 @@ pub impl @pp.Pretty for BeginStmt with fn pretty(self) {
 }
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct CommitStmt {
   // COMMIT [WORK] [TRANSACTION]
   work : Bool // whether WORK keyword was used  
   transaction : Bool // whether TRANSACTION keyword was used
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl @pp.Pretty for CommitStmt with fn pretty(self) {
@@ -2473,12 +2566,13 @@ pub impl @pp.Pretty for CommitStmt with fn pretty(self) {
 }
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct RollbackStmt {
   // ROLLBACK [WORK] [TRANSACTION] [TO [SAVEPOINT] savepoint_name]
   work : Bool // whether WORK keyword was used
   transaction : Bool // whether TRANSACTION keyword was used  
   savepoint : String? // optional savepoint name to rollback to
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl @pp.Pretty for RollbackStmt with fn pretty(self) {
@@ -2492,10 +2586,11 @@ pub impl @pp.Pretty for RollbackStmt with fn pretty(self) {
 }
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct SavepointStmt {
   // SAVEPOINT savepoint_name
   name : String
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl @pp.Pretty for SavepointStmt with fn pretty(self) {
@@ -2503,11 +2598,12 @@ pub impl @pp.Pretty for SavepointStmt with fn pretty(self) {
 }
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct ReleaseSavepointStmt {
   // RELEASE [SAVEPOINT] savepoint_name
   savepoint_keyword : Bool // whether SAVEPOINT keyword was used
   name : String
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl @pp.Pretty for ReleaseSavepointStmt with fn pretty(self) {
@@ -2519,15 +2615,17 @@ pub impl @pp.Pretty for ReleaseSavepointStmt with fn pretty(self) {
 ///|
 // DCL (Data Control Language) statement structures
 
+#derive(Eq, Debug)
 pub(all) struct GrantStmt {
   // GRANT privileges ON object TO grantees [WITH GRANT OPTION]
   privileges : Array[Privilege]
   objects : Array[ObjectName] // tables, views, etc.
   grantees : Array[String] // users or roles
   with_grant_option : Bool
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum Privilege {
   // Basic privileges
   Select(Array[String]?) // SELECT [(column_list)]
@@ -2546,7 +2644,7 @@ pub(all) enum Privilege {
   Execute // EXECUTE (for functions, procedures)
   Connect // CONNECT (for databases)
   Temporary // TEMPORARY/TEMP (for databases)
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl @pp.Pretty for GrantStmt with fn pretty(self) {
@@ -2608,6 +2706,7 @@ pub impl @pp.Pretty for Privilege with fn pretty(self) {
 }
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct RevokeStmt {
   // REVOKE [GRANT OPTION FOR] privileges ON object FROM grantees [RESTRICT | CASCADE]
   grant_option_for : Bool // whether GRANT OPTION FOR was specified
@@ -2615,13 +2714,14 @@ pub(all) struct RevokeStmt {
   objects : Array[ObjectName] // tables, views, etc.
   grantees : Array[String] // users or roles
   cascade : RevokeOption? // RESTRICT | CASCADE
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum RevokeOption {
   Restrict // RESTRICT
   Cascade // CASCADE
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl @pp.Pretty for RevokeStmt with fn pretty(self) {
@@ -2653,6 +2753,7 @@ pub impl @pp.Pretty for RevokeOption with fn pretty(self) {
 
 ///|
 /// LOAD DATA statement for MySQL-style bulk data loading
+#derive(Eq, Debug)
 pub(all) struct LoadDataStmt {
   /// LOAD DATA [LOCAL] INFILE 'filename'
   is_local : Bool // LOCAL keyword
@@ -2673,17 +2774,19 @@ pub(all) struct LoadDataStmt {
   columns : Array[String]?
   /// [SET column_name = expr, ...]
   set_assignments : Array[Assignment]?
-} derive(Eq, Debug)
+}
 
 ///|
 /// Duplicate handling for LOAD DATA
+#derive(Eq, Debug)
 pub(all) enum LoadDataDuplicateHandling {
   Replace // REPLACE
   Ignore // IGNORE
-} derive(Eq, Debug)
+}
 
 ///|
 /// FIELDS options for LOAD DATA
+#derive(Eq, Debug)
 pub(all) struct LoadDataFieldsOptions {
   /// TERMINATED BY 'string'
   terminated_by : String?
@@ -2692,16 +2795,17 @@ pub(all) struct LoadDataFieldsOptions {
   optionally_enclosed : Bool
   /// ESCAPED BY 'char'
   escaped_by : String?
-} derive(Eq, Debug)
+}
 
 ///|
 /// LINES options for LOAD DATA
+#derive(Eq, Debug)
 pub(all) struct LoadDataLinesOptions {
   /// STARTING BY 'string'
   starting_by : String?
   /// TERMINATED BY 'string'
   terminated_by : String?
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl @pp.Pretty for LoadDataStmt with fn pretty(self) {
@@ -2817,6 +2921,7 @@ pub impl @pp.Pretty for LoadDataLinesOptions with fn pretty(self) {
 ///|
 /// PREPARE statement
 /// Syntax: PREPARE name [(data_type [, ...])] AS statement
+#derive(Eq, Debug)
 pub(all) struct PrepareStmt {
   /// Name of the prepared statement
   name : String
@@ -2824,7 +2929,7 @@ pub(all) struct PrepareStmt {
   data_types : Array[DataType]
   /// The SQL statement to prepare
   statement : Statement
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl @pp.Pretty for PrepareStmt with fn pretty(self) {
@@ -2894,6 +2999,7 @@ pub impl @pp.Pretty for PrepareStmt with fn pretty(self) {
 ///   EXECUTE name [(param [, ...])]
 ///   EXECUTE name USING expr [, ...]
 ///   EXECUTE IMMEDIATE 'sql_string' [INTO var [, ...]] [USING expr [, ...]]
+#derive(Eq, Debug)
 pub(all) struct ExecuteStmt {
   /// Statement name (None for EXECUTE IMMEDIATE)
   name : ObjectName?
@@ -2905,7 +3011,7 @@ pub(all) struct ExecuteStmt {
   into : Array[String]
   /// USING clause expressions (PostgreSQL style)
   using_exprs : Array[Expr]
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl @pp.Pretty for ExecuteStmt with fn pretty(self) {
@@ -2941,12 +3047,13 @@ pub impl @pp.Pretty for ExecuteStmt with fn pretty(self) {
 ///|
 /// DEALLOCATE statement
 /// Syntax: DEALLOCATE [PREPARE] name
+#derive(Eq, Debug)
 pub(all) struct DeallocateStmt {
   /// Name of the prepared statement to deallocate
   name : String
   /// Whether PREPARE keyword is present
   prepare : Bool
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl @pp.Pretty for DeallocateStmt with fn pretty(self) {

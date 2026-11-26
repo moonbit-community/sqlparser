@@ -1,4 +1,5 @@
 ///|
+#derive(Eq, Debug)
 pub(all) enum Keyword {
   Select
   From
@@ -220,7 +221,7 @@ pub(all) enum Keyword {
   Cycle
   Owned
   No
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend Keyword with Debug::{to_repr}

@@ -1,10 +1,12 @@
 ///|
+#derive(Debug)
 suberror LexerError {
   UnterminatedString
   UnknownCharacter(Char)
-} derive(Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum Token {
   Keyword(Keyword)
   Identifier(String)
@@ -44,7 +46,7 @@ pub(all) enum Token {
   JsonContainedIn // <@
   Unknown(Char)
   Eof
-} derive(Eq, Debug)
+}
 
 ///|
 priv struct Lexer {
